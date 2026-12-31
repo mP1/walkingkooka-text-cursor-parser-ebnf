@@ -29,6 +29,7 @@ import walkingkooka.visit.Visiting;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Represents a token within an EBNF grammar.
@@ -310,6 +311,17 @@ public abstract class EbnfParserToken implements ParserToken {
     @Override
     public final boolean isWhitespace() {
         return this instanceof WhitespaceEbnfParserToken;
+    }
+
+    // removeComments....................................................................................................
+
+    /**
+     * Returns a copy of this token with all comments removed.
+     * A comment token is removed itself and returns {@link Optional#empty()}.
+     */
+    public final Optional<EbnfParserToken> removeComments() {
+        return this.removeIf(t -> t.cast(EbnfParserToken.class).isComment())
+                .map(t -> t.cast(EbnfParserToken.class));
     }
 
     // EbnfParserTokenVisitor............................................................................................
