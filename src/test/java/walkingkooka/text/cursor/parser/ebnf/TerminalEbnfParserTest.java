@@ -18,7 +18,10 @@ package walkingkooka.text.cursor.parser.ebnf;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.InvalidCharacterException;
+import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.ThrowableTesting;
+import walkingkooka.text.cursor.TextCursor;
+import walkingkooka.text.cursor.TextCursors;
 import walkingkooka.text.cursor.parser.Parser;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -45,6 +48,34 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
                 ),
                 "Invalid \"Escape sequence\" character '\\'' at 3"
         );
+    }
+
+    @Test
+    public void testParseInvalidBackslashAtEndOfTextFails() {
+        this.parseInvalidSequenceAndCheck(
+                TextCursors.charSequence("'\\x"),
+                "Invalid \"Escape sequence\" character 'x' at 2"
+        );
+    }
+
+    @Test
+    public void testParseInvalidBackslashAtEndOfLineFails() {
+        this.parseInvalidSequenceAndCheck(
+                TextCursors.charSequence("'\\x\nmore'"),
+                "Invalid \"Escape sequence\" character 'x' at 2"
+        );
+    }
+
+    @Test
+    public void testParseInvalidBackslashAtEndOfChunkFails() {
+        final TextCursor cursor = TextCursors.chunking(
+                Lists.of("'\\x", "Y'").iterator()
+        );
+        this.parseInvalidSequenceAndCheck(
+                cursor,
+                "Invalid \"Escape sequence\" character 'x' at 2"
+        );
+        this.checkEquals('Y', cursor.at());
     }
 
     @Test
@@ -128,6 +159,33 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
         this.parseThrows(
                 "'\\u0XYZ1",
                 "Invalid \"Unicode sequence\" character 'Y' at 5"
+        );
+    }
+
+    @Test
+    public void testParseInvalidUnicodeAtEndOfTextFails() {
+        this.parseInvalidSequenceAndCheck(
+                TextCursors.charSequence("\"\\u0X"),
+                "Invalid \"Unicode sequence\" character 'X' at 4"
+        );
+    }
+
+    @Test
+    public void testParseInvalidUnicodeOnSecondLineFails() {
+        this.parseInvalidSequenceAndCheck(
+                TextCursors.charSequence("\"a\n\\u0X\""),
+                "Invalid \"Unicode sequence\" character 'X' at 6"
+        );
+    }
+
+    private void parseInvalidSequenceAndCheck(final TextCursor cursor,
+                                              final String message) {
+        this.getMessageAndCheck(
+                assertThrows(
+                        InvalidCharacterException.class,
+                        () -> this.parseFailAndCheck(cursor)
+                ),
+                message
         );
     }
 

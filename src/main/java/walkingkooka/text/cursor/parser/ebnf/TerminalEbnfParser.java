@@ -17,7 +17,9 @@
 
 package walkingkooka.text.cursor.parser.ebnf;
 
+import walkingkooka.InvalidCharacterException;
 import walkingkooka.text.cursor.TextCursor;
+import walkingkooka.text.cursor.TextCursorLineInfo;
 import walkingkooka.text.cursor.TextCursorSavePoint;
 import walkingkooka.text.cursor.parser.Parser;
 import walkingkooka.text.cursor.parser.ParserToken;
@@ -96,12 +98,7 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
                             unicodeIndex = 0;
                             break;
                         default:
-                            throw cursor.lineInfo()
-                                    .invalidCharacterException()
-                                    .get()
-                                    .setLabel(
-                                            Optional.of("Escape sequence")
-                                    );
+                            throw invalidSequence(cursor, "Escape sequence");
                     }
                     backslash = false;
                     continue;
@@ -109,12 +106,7 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
                 if (unicodeIndex >= 0) {
                     final int digit = Character.digit(c, 16);
                     if (-1 == digit) {
-                        throw cursor.lineInfo()
-                                .invalidCharacterException()
-                                .get()
-                                .setLabel(
-                                        Optional.of("Unicode sequence")
-                                );
+                        throw invalidSequence(cursor, "Unicode sequence");
                     }
                     unicodeChar = (char) (unicodeChar * 16 + digit);
                     unicodeIndex++;
@@ -142,6 +134,17 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
         }
 
         return Optional.ofNullable(result);
+    }
+
+    private static InvalidCharacterException invalidSequence(final TextCursor cursor,
+                                                             final String label) {
+        final TextCursorLineInfo lineInfo = cursor.lineInfo();
+        // If the line has no next character to report, use the one just consumed at its absolute offset.
+        return lineInfo.invalidCharacterException()
+                .orElseGet(() -> new InvalidCharacterException(
+                        cursor.text(),
+                        lineInfo.textOffset() - 1
+                )).setLabel(Optional.of(label));
     }
 
     public String toString() {
