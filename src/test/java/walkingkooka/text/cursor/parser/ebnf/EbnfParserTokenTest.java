@@ -25,6 +25,8 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.cursor.parser.ebnf.combinator.EbnfParserCombinatorException;
 import walkingkooka.text.printer.TreePrintableTesting;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserToken>,
@@ -78,6 +80,61 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
     @Override
     public GrammarEbnfParserToken parseString(final String text) {
         return EbnfParserToken.parse(text);
+    }
+
+    // removeComments...................................................................................................
+
+    @Test
+    public void testRemoveComments() {
+        this.checkEquals(
+                Optional.of(
+                        EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
+                ),
+                EbnfParserToken.parse("Hello=\"text\";(*comment*)\nGoodbye=\"text2\";")
+                        .removeComments()
+        );
+    }
+
+    @Test
+    public void testRemoveCommentsWithCommentInsideRule() {
+        this.checkEquals(
+                Optional.of(
+                        EbnfParserToken.parse("Hello=\"text\";")
+                ),
+                EbnfParserToken.parse("Hello=(*comment*)\"text\";")
+                        .removeComments()
+        );
+    }
+
+    @Test
+    public void testRemoveCommentsWithSeveralComments() {
+        this.checkEquals(
+                Optional.of(
+                        EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
+                ),
+                EbnfParserToken.parse("Hello=\"text\";(*c1*)(*c2*)\nGoodbye=\"text2\";")
+                        .removeComments()
+        );
+    }
+
+    @Test
+    public void testRemoveCommentsWithoutComments() {
+        final GrammarEbnfParserToken grammar = EbnfParserToken.parse("Hello=\"text\";");
+
+        this.checkEquals(
+                Optional.of(grammar),
+                grammar.removeComments()
+        );
+    }
+
+    @Test
+    public void testRemoveCommentsCommentToken() {
+        final CommentEbnfParserToken comment = EbnfParserToken.comment("(*comment*)", "(*comment*)");
+
+        this.checkEquals(
+                Optional.empty(),
+                comment.removeComments()
+        );
     }
 
     // parseFile........................................................................................................
