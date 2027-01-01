@@ -31,7 +31,7 @@ public final class RuleEbnfParserToken extends ParentEbnfParserToken {
         checkText(text);
 
         return new RuleEbnfParserToken(copy,
-                text);
+            text);
     }
 
     private RuleEbnfParserToken(final List<ParserToken> tokens,
@@ -40,9 +40,9 @@ public final class RuleEbnfParserToken extends ParentEbnfParserToken {
 
         final RuleEbnfParserTokenConsumer checker = RuleEbnfParserTokenConsumer.with();
         tokens.stream()
-                .filter(t -> t instanceof EbnfParserToken)
-                .map(RuleEbnfParserToken::toEbnfParserToken)
-                .forEach(checker);
+            .filter(t -> t instanceof EbnfParserToken)
+            .map(RuleEbnfParserToken::toEbnfParserToken)
+            .forEach(checker);
 
         final IdentifierEbnfParserToken identifier = checker.identifier;
         if (null == identifier) {
@@ -78,9 +78,9 @@ public final class RuleEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public RuleEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                RuleEbnfParserToken::new
+            this,
+            children,
+            RuleEbnfParserToken::new
         );
     }
 

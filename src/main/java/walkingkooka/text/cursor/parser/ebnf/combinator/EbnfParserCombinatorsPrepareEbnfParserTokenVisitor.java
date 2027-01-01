@@ -69,7 +69,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
         this.pushParentAndCreateProxy(rule);
 
         rule.assignment()
-                .accept(this);
+            .accept(this);
 
         return Visiting.SKIP;
     }
@@ -85,7 +85,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final AlternativeEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -98,7 +98,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final ConcatenationEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -111,7 +111,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final ExceptionEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -124,7 +124,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final GroupEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -137,7 +137,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final OptionalEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -150,7 +150,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final RangeEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -163,7 +163,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected Visiting startVisit(final RepeatedEbnfParserToken token) {
         return this.pushParentAndCreateProxy(token)
-                .toVisiting();
+            .toVisiting();
     }
 
     @Override
@@ -175,7 +175,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
 
     @Override
     protected void visit(final IdentifierEbnfParserToken token) {
-        if(this.proxy(token).created) {
+        if (this.proxy(token).created) {
             this.context.addIdentifier(token);
         }
     }
@@ -185,16 +185,16 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     protected void visit(final TerminalEbnfParserToken token) {
         this.proxy(token)
-                .proxy
-                .setParser(
-                        this.context.transformer.terminal(
-                                token,
-                                Parsers.string(
-                                        token.value(),
-                                        CaseSensitivity.SENSITIVE
-                                )
-                        )
-                );
+            .proxy
+            .setParser(
+                this.context.transformer.terminal(
+                    token,
+                    Parsers.string(
+                        token.value(),
+                        CaseSensitivity.SENSITIVE
+                    )
+                )
+            );
     }
 
     // helpers..........................................................................................................
@@ -205,7 +205,7 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
         final EbnfParserCombinatorsProxy<C> oldParent = this.parent;
         if (null != oldParent) {
             oldParent.children.add(
-                    got.proxy
+                got.proxy
             );
         }
         return got;
@@ -255,10 +255,10 @@ final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<C extends ParserC
     @Override
     public String toString() {
         return ToStringBuilder.empty()
-                .label("context")
-                .value(this.context)
-                .label("parent")
-                .value(this.parent)
-                .build();
+            .label("context")
+            .value(this.context)
+            .label("parent")
+            .value(this.parent)
+            .build();
     }
 }

@@ -34,32 +34,32 @@ public final class Sample {
         final String grammar = "TEST1=\"abc\";";
 
         this.checkEquals(
-                EbnfParserToken.grammar(
-                        Lists.of(
-                                EbnfParserToken.rule(
-                                        Lists.<ParserToken>of( // type param required by gwtc
-                                                EbnfParserToken.identifier(
-                                                        EbnfIdentifierName.with("TEST1"),
-                                                        "TEST1"
-                                                ),
-                                                EbnfParserToken.symbol("=", "="),
-                                                EbnfParserToken.terminal("abc", "\"abc\""),
-                                                EbnfParserToken.symbol(";", ";")
-                                        ),
-                                        grammar
-                                )
+            EbnfParserToken.grammar(
+                Lists.of(
+                    EbnfParserToken.rule(
+                        Lists.<ParserToken>of( // type param required by gwtc
+                            EbnfParserToken.identifier(
+                                EbnfIdentifierName.with("TEST1"),
+                                "TEST1"
+                            ),
+                            EbnfParserToken.symbol("=", "="),
+                            EbnfParserToken.terminal("abc", "\"abc\""),
+                            EbnfParserToken.symbol(";", ";")
                         ),
                         grammar
+                    )
                 ),
-                EbnfParserToken.parse(grammar)
+                grammar
+            ),
+            EbnfParserToken.parse(grammar)
         );
     }
 
     private void checkEquals(final Object expected,
                              final Object actual) {
         Assertions.assertEquals(
-                expected,
-                actual
+            expected,
+            actual
         );
     }
 }

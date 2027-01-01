@@ -52,11 +52,11 @@ final class EbnfParserCombinatorOptionalParser<C extends ParserContext> implemen
         Objects.requireNonNull(token, "token");
 
         return parser instanceof EbnfParserCombinatorOptionalParser ?
-                (EbnfParserCombinatorOptionalParser<C>) parser :
-                new EbnfParserCombinatorOptionalParser<>(
-                        parser,
-                        token
-                );
+            (EbnfParserCombinatorOptionalParser<C>) parser :
+            new EbnfParserCombinatorOptionalParser<>(
+                parser,
+                token
+            );
     }
 
     private EbnfParserCombinatorOptionalParser(final Parser<C> parser,

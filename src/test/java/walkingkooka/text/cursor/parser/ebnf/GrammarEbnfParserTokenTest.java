@@ -114,13 +114,13 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         }.accept(rule);
         this.checkEquals("13613542138421394213842742", b.toString());
         this.checkEquals(Lists.of(rule, rule, rule,
-                        identifier, identifier, identifier, identifier, identifier,
-                        assignment, assignment, assignment, assignment, assignment,
-                        terminal, terminal, terminal, terminal, terminal,
-                        terminator, terminator, terminator, terminator, terminator,
-                        rule, rule, rule),
-                visited,
-                "visited");
+                identifier, identifier, identifier, identifier, identifier,
+                assignment, assignment, assignment, assignment, assignment,
+                terminal, terminal, terminal, terminal, terminal,
+                terminator, terminator, terminator, terminator, terminator,
+                rule, rule, rule),
+            visited,
+            "visited");
     }
 
     @Test
@@ -139,7 +139,7 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         final RuleEbnfParserToken rule2 = this.rule(this.identifier2(), this.identifier1(), "identifier2:identifier1;");
 
         this.createToken(rule.text() + rule2.text(), rule, rule2)
-                .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS);
+            .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS);
     }
 
     @Test
@@ -149,7 +149,7 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         final RuleEbnfParserToken rule = this.rule(this.identifier1(), external, "identifier1:external;");
 
         this.createToken(rule.text(), rule)
-                .checkIdentifiers(Sets.of(identifier));
+            .checkIdentifiers(Sets.of(identifier));
     }
 
     @Test
@@ -157,7 +157,7 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         final RuleEbnfParserToken rule = this.rule(this.identifier1(), this.identifier2(), "identifier1:identifier2;");
 
         assertThrows(EbnfGrammarParserTokenInvalidReferencesException.class, () -> this.createToken(rule.text(), rule)
-                .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS));
+            .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS));
     }
 
     @Test
@@ -166,7 +166,7 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         final RuleEbnfParserToken rule2 = this.rule(this.identifier2(), this.identifier("identifier3"), "identifier2:identifier3;");
 
         assertThrows(EbnfGrammarParserTokenInvalidReferencesException.class, () -> this.createToken(rule.text() + rule2.text(), rule, rule2)
-                .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS));
+            .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS));
     }
 
     @Test
@@ -175,7 +175,7 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         final RuleEbnfParserToken rule2 = this.rule(this.identifier1(), this.terminal2(), "identifier2:'terminal2';");
 
         assertThrows(GrammarEbnfParserTokenDuplicateIdentifiersException.class, () -> this.createToken(rule.text() + rule2.text(), rule, rule2)
-                .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS));
+            .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS));
     }
 
     @Test
@@ -184,7 +184,7 @@ public final class GrammarEbnfParserTokenTest extends ParentEbnfParserTokenTestC
         final RuleEbnfParserToken rule2 = this.rule(this.identifier2(), this.terminal2(), "identifier2:'terminal2';");
 
         this.createToken(rule.text() + rule2.text(), rule, rule2)
-                .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS);
+            .checkIdentifiers(GrammarEbnfParserToken.NO_EXTERNALS);
     }
 
     @Override

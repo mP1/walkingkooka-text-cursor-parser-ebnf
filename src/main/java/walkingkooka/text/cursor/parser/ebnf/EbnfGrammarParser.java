@@ -41,8 +41,8 @@ import java.util.function.BiFunction;
  * <a href="https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form">EBNF</a>
  */
 final class EbnfGrammarParser implements Parser<EbnfParserContext>,
-        RequiredParser<EbnfParserContext>,
-        TreePrintable {
+    RequiredParser<EbnfParserContext>,
+    TreePrintable {
 
     /**
      * This needs to be initialized before references below to avoid forward reference problems.
@@ -51,34 +51,34 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> whitespaceOrComment() {
         final Parser<EbnfParserContext> whitespace = Parsers.<EbnfParserContext>charPredicateString(CharPredicates.whitespace(), 1, Integer.MAX_VALUE)
-                .transform(EbnfGrammarParser::transformWhitespace)
-                .setToString("WHITESPACE");
+            .transform(EbnfGrammarParser::transformWhitespace)
+            .setToString("WHITESPACE");
 
         final Parser<EbnfParserContext> comment = Parsers.<EbnfParserContext>surround(
                 EbnfGrammar.COMMENT_OPEN,
-                        EbnfGrammar.COMMENT_CLOSE
-                ).transform(EbnfGrammarParser::transformComment)
-                .setToString("COMMENT");
+                EbnfGrammar.COMMENT_CLOSE
+            ).transform(EbnfGrammarParser::transformComment)
+            .setToString("COMMENT");
 
         return whitespace.or(comment)
-                .repeating();
+            .repeating();
     }
 
     private static ParserToken transformWhitespace(final ParserToken token,
                                                    final ParserContext context) {
         return WhitespaceEbnfParserToken.with(
-                ((StringParserToken) token)
-                        .value(),
-                token.text()
+            ((StringParserToken) token)
+                .value(),
+            token.text()
         );
     }
 
     private static ParserToken transformComment(final ParserToken token,
                                                 final ParserContext context) {
         return CommentEbnfParserToken.with(
-                ((StringParserToken) token)
-                        .value(),
-                token.text()
+            ((StringParserToken) token)
+                .value(),
+            token.text()
         );
     }
 
@@ -88,15 +88,15 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
      * </pre>
      */
     final static Parser<EbnfParserContext> IDENTIFIER = Parsers.character(EbnfIdentifierName.INITIAL)
-                .and(
-                        Parsers.character(EbnfIdentifierName.PART)
-                                .repeating()
-                                .orReport(
-                                        ParserReporters.basic()
-                                )
-                ).transform(EbnfGrammarParserIdentifierParserTokenVisitor::ebnfIdentifierParserToken)
-                .setToString("IDENTIFIER")
-            .cast();
+        .and(
+            Parsers.character(EbnfIdentifierName.PART)
+                .repeating()
+                .orReport(
+                    ParserReporters.basic()
+                )
+        ).transform(EbnfGrammarParserIdentifierParserTokenVisitor::ebnfIdentifierParserToken)
+        .setToString("IDENTIFIER")
+        .cast();
 
     /**
      * <pre>
@@ -136,13 +136,13 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
         @Override
         public int minCount() {
             return rhs()
-                    .minCount();
+                .minCount();
         }
 
         @Override
         public int maxCount() {
             return rhs()
-                    .maxCount();
+                .maxCount();
         }
 
         public String toString() {
@@ -159,19 +159,19 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> optionalParser() {
         final Parser<EbnfParserContext> open = symbol(
-                EbnfGrammar.OPTIONAL_OPEN,
-                "optional_open"
+            EbnfGrammar.OPTIONAL_OPEN,
+            "optional_open"
         );
         final Parser<EbnfParserContext> close = symbol(
-                EbnfGrammar.OPTIONAL_CLOSE,
-                "optional_close"
+            EbnfGrammar.OPTIONAL_CLOSE,
+            "optional_close"
         );
 
         return open.and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(close)
-                .transform(filterAndWrap(EbnfParserToken::optional));
+            .and(RHS)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(close)
+            .transform(filterAndWrap(EbnfParserToken::optional));
     }
 
     /**
@@ -183,19 +183,19 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> repetition() {
         final Parser<EbnfParserContext> open = symbol(
-                EbnfGrammar.REPEATITION_OPEN,
-                "repetition_open"
+            EbnfGrammar.REPEATITION_OPEN,
+            "repetition_open"
         );
         final Parser<EbnfParserContext> close = symbol(
-                EbnfGrammar.REPEATITION_CLOSE,
-                "repetition_close"
+            EbnfGrammar.REPEATITION_CLOSE,
+            "repetition_close"
         );
 
         return open.and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(close)
-                .transform(filterAndWrap(EbnfParserToken::repeated));
+            .and(RHS)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(close)
+            .transform(filterAndWrap(EbnfParserToken::repeated));
     }
 
     /**
@@ -207,20 +207,20 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> group() {
         final Parser<EbnfParserContext> open = symbol(
-                EbnfGrammar.GROUP_OPEN,
-                "group_open"
+            EbnfGrammar.GROUP_OPEN,
+            "group_open"
         );
         final Parser<EbnfParserContext> close = symbol(
-                EbnfGrammar.GROUP_CLOSE,
-                "group_close"
+            EbnfGrammar.GROUP_CLOSE,
+            "group_close"
         );
 
         return open
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(close)
-                .transform(filterAndWrap(EbnfParserToken::group));
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(close)
+            .transform(filterAndWrap(EbnfParserToken::group));
     }
 
     /**
@@ -229,11 +229,11 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
      * </pre>
      */
     final static Parser<EbnfParserContext> RHS2 = IDENTIFIER
-            .or(OPTIONAL)
-            .or(REPETITION)
-            .or(GROUPING)
-            .or(TERMINAL)
-            .orReport(ParserReporters.basic());
+        .or(OPTIONAL)
+        .or(REPETITION)
+        .or(GROUPING)
+        .or(TERMINAL)
+        .orReport(ParserReporters.basic());
 
     /**
      * <pre>
@@ -245,26 +245,26 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> alternative() {
         final Parser<EbnfParserContext> separator = symbol(
-                EbnfGrammar.ALTERNATIVE,
-                "alt_separator"
+            EbnfGrammar.ALTERNATIVE,
+            "alt_separator"
         );
 
         final Parser<EbnfParserContext> required = WHITESPACE_OR_COMMENT.optional()
-                .and(RHS2)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(separator)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS2);
+            .and(RHS2)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(separator)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS2);
 
         final Parser<EbnfParserContext> optionalRepeating = WHITESPACE_OR_COMMENT.optional()
-                .and(separator)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS2)
-                .repeating();
+            .and(separator)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS2)
+            .repeating();
 
         return required
-                .and(optionalRepeating)
-                .transform(filterAndWrap(EbnfParserToken::alternative));
+            .and(optionalRepeating)
+            .transform(filterAndWrap(EbnfParserToken::alternative));
     }
 
     /**
@@ -277,25 +277,25 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> concatenation() {
         final Parser<EbnfParserContext> separator = symbol(
-                EbnfGrammar.CONCATENATION,
-                "concat_separator"
+            EbnfGrammar.CONCATENATION,
+            "concat_separator"
         );
 
         final Parser<EbnfParserContext> required = WHITESPACE_OR_COMMENT.optional()
-                .and(RHS2)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(separator)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS2);
+            .and(RHS2)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(separator)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS2);
 
         final Parser<EbnfParserContext> optionalRepeating = WHITESPACE_OR_COMMENT.optional()
-                .and(separator)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS2)
-                .repeating();
+            .and(separator)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS2)
+            .repeating();
 
         return required.and(optionalRepeating)
-                .transform(filterAndWrap(EbnfParserToken::concatenation));
+            .transform(filterAndWrap(EbnfParserToken::concatenation));
     }
 
     /**
@@ -307,19 +307,19 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> exception() {
         final Parser<EbnfParserContext> separator = symbol(
-                EbnfGrammar.EXCEPTION,
-                "exception_separator"
+            EbnfGrammar.EXCEPTION,
+            "exception_separator"
         );
 
         return WHITESPACE_OR_COMMENT.optional()
-                .and(RHS2)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(separator)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS2)
-                .transform(
-                        filterAndWrap(EbnfParserToken::exception)
-                );
+            .and(RHS2)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(separator)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS2)
+            .transform(
+                filterAndWrap(EbnfParserToken::exception)
+            );
     }
 
     /**
@@ -331,19 +331,19 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> range() {
         final Parser<EbnfParserContext> separator = symbol(
-                EbnfGrammar.RANGE,
-                "range_separator"
+            EbnfGrammar.RANGE,
+            "range_separator"
         );
 
         return WHITESPACE_OR_COMMENT.optional()
-                .and(RHS2)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(separator)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS2)
-                .transform(
-                        filterAndWrap(EbnfParserToken::range)
-                );
+            .and(RHS2)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(separator)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS2)
+            .transform(
+                filterAndWrap(EbnfParserToken::range)
+            );
     }
 
     /**
@@ -355,25 +355,25 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> rule() {
         final Parser<EbnfParserContext> assign = symbol(
-                EbnfGrammar.ASSIGN,
-                "assign"
+            EbnfGrammar.ASSIGN,
+            "assign"
         ).orReport(ParserReporters.basic());
         final Parser<EbnfParserContext> termination = symbol(
-                EbnfGrammar.TERMINATION,
-                "termination"
+            EbnfGrammar.TERMINATION,
+            "termination"
         ).orReport(ParserReporters.basic());
 
         return WHITESPACE_OR_COMMENT.optional()
-                .and(LHS)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(assign)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(RHS)
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .and(termination)
-                .transform(
-                        filterAndWrap(EbnfParserToken::rule)
-                );
+            .and(LHS)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(assign)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(RHS)
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .and(termination)
+            .transform(
+                filterAndWrap(EbnfParserToken::rule)
+            );
     }
 
     /**
@@ -382,15 +382,15 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
     private static Parser<EbnfParserContext> rhs() {
         if (null == RHS_CACHE) {
             RHS_CACHE = ALTERNATIVE
-                    .or(CONCATENATION)
-                    .or(OPTIONAL)
-                    .or(REPETITION)
-                    .or(GROUPING)
-                    .or(RANGE) // must be before TERMINAL
-                    .or(EXCEPTION)
-                    .or(IDENTIFIER) // identifier & terminal are atoms of range, exception, alt and concat and must come after
-                    .or(TERMINAL)
-                    .orReport(ParserReporters.basic());
+                .or(CONCATENATION)
+                .or(OPTIONAL)
+                .or(REPETITION)
+                .or(GROUPING)
+                .or(RANGE) // must be before TERMINAL
+                .or(EXCEPTION)
+                .or(IDENTIFIER) // identifier & terminal are atoms of range, exception, alt and concat and must come after
+                .or(TERMINAL)
+                .orReport(ParserReporters.basic());
         }
         return RHS_CACHE;
     }
@@ -409,15 +409,15 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
                 throw new IllegalArgumentException("Symbol " + symbol + " is empty");
             case 1:
                 parser = Parsers.character(CharPredicates.is(symbol.charAt(0)))
-                        .transform(EbnfGrammarParser::transformSymbolCharacter)
-                        .setToString(name)
-                        .cast();
+                    .transform(EbnfGrammarParser::transformSymbolCharacter)
+                    .setToString(name)
+                    .cast();
                 break;
             default:
                 parser = Parsers.string(symbol, CaseSensitivity.SENSITIVE)
-                        .transform(EbnfGrammarParser::transformSymbolString)
-                        .setToString(name)
-                        .cast();
+                    .transform(EbnfGrammarParser::transformSymbolString)
+                    .setToString(name)
+                    .cast();
                 break;
         }
 
@@ -427,28 +427,28 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
     private static ParserToken transformSymbolCharacter(final ParserToken token,
                                                         final ParserContext context) {
         return SymbolEbnfParserToken.with(
-                ((CharacterParserToken) token)
-                        .value()
-                        .toString(),
-                token.text()
+            ((CharacterParserToken) token)
+                .value()
+                .toString(),
+            token.text()
         );
     }
 
     private static ParserToken transformSymbolString(final ParserToken token,
                                                      final ParserContext context) {
         return SymbolEbnfParserToken.with(
-                ((StringParserToken) token)
-                        .value(),
-                token.text()
+            ((StringParserToken) token)
+                .value(),
+            token.text()
         );
     }
 
     private static BiFunction<ParserToken, EbnfParserContext, ParserToken> filterAndWrap(final BiFunction<List<ParserToken>, String, ParserToken> wrapper) {
         return (token, context) ->
-                EbnfGrammarParserWrapperEbnfParserTokenVisitor.wrap(
-                        token,
-                        wrapper
-                );
+            EbnfGrammarParserWrapperEbnfParserTokenVisitor.wrap(
+                token,
+                wrapper
+            );
     }
 
     /**
@@ -460,17 +460,17 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
 
     private static Parser<EbnfParserContext> grammar() {
         return WHITESPACE_OR_COMMENT.optional()
-                .and(RULE.orReport(ParserReporters.basic()))
-                .and(RULE.repeating().optional())
-                .and(WHITESPACE_OR_COMMENT.optional())
-                .transform(EbnfGrammarParser::grammarParserToken);
+            .and(RULE.orReport(ParserReporters.basic()))
+            .and(RULE.repeating().optional())
+            .and(WHITESPACE_OR_COMMENT.optional())
+            .transform(EbnfGrammarParser::grammarParserToken);
     }
 
     private static GrammarEbnfParserToken grammarParserToken(final ParserToken sequence,
                                                              final EbnfParserContext context) {
         return GrammarEbnfParserToken.with(((SequenceParserToken) sequence).flat()
-                        .value(),
-                sequence.text());
+                .value(),
+            sequence.text());
     }
 
     @Override
@@ -493,8 +493,8 @@ final class EbnfGrammarParser implements Parser<EbnfParserContext>,
         printer.indent();
         {
             TreePrintable.printTreeOrToString(
-                    GRAMMAR,
-                    printer
+                GRAMMAR,
+                printer
             );
             printer.lineStart();
         }

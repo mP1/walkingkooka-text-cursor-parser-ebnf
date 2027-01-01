@@ -47,8 +47,8 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     static <C extends ParserContext> EbnfParserCombinatorContext<C> with(final Function<EbnfIdentifierName, Optional<Parser<C>>> identifierToParser,
                                                                          final EbnfParserCombinatorGrammarTransformer<C> transformer) {
         return new EbnfParserCombinatorContext<>(
-                Objects.requireNonNull(identifierToParser, "identifierToParser"),
-                Objects.requireNonNull(transformer, "transformer")
+            Objects.requireNonNull(identifierToParser, "identifierToParser"),
+            Objects.requireNonNull(transformer, "transformer")
         );
     }
 
@@ -77,27 +77,27 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
      */
     EbnfParserCombinatorsProxyGet<C> addRule(final RuleEbnfParserToken rule) {
         final EbnfIdentifierName identifier = rule.identifier()
-                .value();
+            .value();
         if (this.providedIdentifierToParser.apply(identifier).isPresent()) {
             throw this.duplicateRule(
-                    rule,
-                    "provided parsers"
+                rule,
+                "provided parsers"
             );
         }
 
         final EbnfParserCombinatorsProxyGet<C> get = this.add(
-                identifier,
-                rule
+            identifier,
+            rule
         );
 
         final EbnfParserCombinatorsProxy<C> duplicate = this.ruleIdentifierNameToProxy.put(
-                identifier,
-                get.proxy
+            identifier,
+            get.proxy
         );
-        if(null != duplicate) {
+        if (null != duplicate) {
             throw this.duplicateRule(
-                    rule,
-                    "grammar"
+                rule,
+                "grammar"
             );
         }
 
@@ -108,10 +108,10 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     private EbnfParserCombinatorException duplicateRule(final RuleEbnfParserToken rule,
                                                         final String in) {
         throw new EbnfParserCombinatorException(
-                "Rule " +
-                        CharSequences.quoteAndEscape(rule.identifier().value().value()) +
-                        " duplicated in " +
-                        in
+            "Rule " +
+                CharSequences.quoteAndEscape(rule.identifier().value().value()) +
+                " duplicated in " +
+                in
         );
     }
 
@@ -121,12 +121,14 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
      */
     Parser<C> ruleParser(final EbnfIdentifierName ruleName) {
         final EbnfParserCombinatorsProxy<C> proxy = ruleIdentifierNameToProxy.get(ruleName);
-        if(null == proxy) {
+        if (null == proxy) {
             throw new EbnfParserCombinatorException("Missing rule for " + ruleName);
         }
 
         return proxy.parser()
-                .orElseThrow(()-> new EbnfParserCombinatorException("Rule '" + ruleName + "' parser not available"));
+            .orElseThrow(
+                () -> new EbnfParserCombinatorException("Rule '" + ruleName + "' parser not available")
+            );
     }
 
     /**
@@ -143,8 +145,8 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
         final EbnfIdentifierName identifier = identifierParserToken.value();
 
         final EbnfParserCombinatorsProxyGet<C> got = this.add(
-                identifier,
-                identifierParserToken
+            identifier,
+            identifierParserToken
         );
 
         final EbnfParserCombinatorsProxy<C> proxy = got.proxy;
@@ -157,8 +159,8 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
             parser.ifPresent(proxy::setParser);
         } else {
             this.identifierToProxyWithoutParser.put(
-                    identifierName,
-                    proxy
+                identifierName,
+                proxy
             );
         }
 
@@ -171,7 +173,7 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
         final EbnfIdentifierName name = token.value();
 
         EbnfParserCombinatorsProxy<C> ruleProxy = this.ruleIdentifierNameToProxy.get(name);
-        if(null != ruleProxy) {
+        if (null != ruleProxy) {
             parser = ruleProxy.parser();
         }
 
@@ -189,8 +191,8 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     private EbnfParserCombinatorsProxyGet<C> add(final EbnfIdentifierName name,
                                                  final EbnfParserToken token) {
         this.nameToToken.put(
-                name,
-                token
+            name,
+            token
         );
 
         return this.proxy(token);
@@ -207,21 +209,21 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
 
         do {
             final EbnfParserCombinatorsProxy<C> ruleProxy = ruleIdentifierNameToProxy.get(tempName);
-            if(null == ruleProxy) {
+            if (null == ruleProxy) {
                 throw new EbnfParserCombinatorException("Missing rule " + tempName);
             }
             tempName = null;
 
             notNameToken = ruleProxy.token.cast(RuleEbnfParserToken.class)
-                    .assignment();
+                .assignment();
 
-            if(notNameToken.isIdentifier()) {
+            if (notNameToken.isIdentifier()) {
                 tempName = notNameToken.cast(IdentifierEbnfParserToken.class)
-                        .value();
+                    .value();
                 notNameToken = null;
             }
 
-        }while(null != tempName);
+        } while (null != tempName);
 
 
         return Optional.ofNullable(notNameToken);
@@ -237,7 +239,7 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
      * Creates a {@link EbnfParserCombinatorsProxy}, using and update the cache of {@link #tokenToProxy}.
      */
     EbnfParserCombinatorsProxyGet<C> proxy(final EbnfParserToken token) {
-        if(token.isGrammar()) {
+        if (token.isGrammar()) {
             throw new EbnfParserCombinatorException("Proxy for grammar tokens are not supported=" + token);
         }
         boolean created;
@@ -252,12 +254,12 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
         } else {
             // create a proxy for the new token
             proxy = EbnfParserCombinatorsProxy.with(
-                    token,
-                    this
+                token,
+                this
             );
             tokenToProxy.put(
-                    token,
-                    proxy
+                token,
+                proxy
             );
             this.missingParserCount++;
 
@@ -266,8 +268,8 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
         }
 
         return EbnfParserCombinatorsProxyGet.with(
-                proxy,
-                created
+            proxy,
+            created
         );
     }
 
@@ -282,21 +284,21 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     void tryCreatingParsers(final boolean ignoreCycles) {
         int before = this.missingParserCount;
 
-        for(;;){
-            for(final EbnfParserCombinatorsProxy<C> proxy : this.tokenToProxy.values()) {
+        for (; ; ) {
+            for (final EbnfParserCombinatorsProxy<C> proxy : this.tokenToProxy.values()) {
                 this.clear(ignoreCycles);
 
-                if(null == proxy.parser) {
+                if (null == proxy.parser) {
                     EbnfParserCombinatorsTransformEbnfParserTokenVisitor.transform(
-                            proxy.token,
-                            proxy,
-                            this
+                        proxy.token,
+                        proxy,
+                        this
                     );
                 }
             }
 
             int after = this.missingParserCount;
-            if(0 == after || after == before) {
+            if (0 == after || after == before) {
                 break; // give up no new parsers created in the last pass
             }
 
@@ -306,19 +308,19 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     }
 
     void insertProxyParsersIfEbnfIdentifierParserToken() {
-        for(final Entry<EbnfParserToken, EbnfParserCombinatorsProxy<C>> tokenAndProxy : this.tokenToProxy.entrySet()) {
+        for (final Entry<EbnfParserToken, EbnfParserCombinatorsProxy<C>> tokenAndProxy : this.tokenToProxy.entrySet()) {
             final EbnfParserCombinatorsProxy<C> proxy = tokenAndProxy.getValue();
-            if(null != proxy.parser) {
+            if (null != proxy.parser) {
                 continue;
             }
 
             final EbnfParserToken token = tokenAndProxy.getKey();
-            if(token.isIdentifier()) {
+            if (token.isIdentifier()) {
                 final EbnfParserCombinatorProxyParser<C> proxyParser = EbnfParserCombinatorProxyParser.with(
-                        token.cast(IdentifierEbnfParserToken.class)
+                    token.cast(IdentifierEbnfParserToken.class)
                 );
                 tokenAndProxy.getValue()
-                        .setParser(proxyParser);
+                    .setParser(proxyParser);
 
                 this.proxyParsers.add(proxyParser);
             }
@@ -326,7 +328,7 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     }
 
     void missingParserCreated(final EbnfParserToken token) {
-        if(token.isIdentifier()) {
+        if (token.isIdentifier()) {
             this.identifierToProxyWithoutParser.remove(
                 token.cast(IdentifierEbnfParserToken.class).value()
             );
@@ -343,34 +345,34 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
      * Set the {@link EbnfParserCombinatorsProxy#parser} using the identifier. This should happen late in the process.
      */
     void fixIdentifierToProxyWithoutParser() {
-        for(final Entry<EbnfIdentifierName, EbnfParserCombinatorsProxy<C>> identifierNameAndProxy : this.identifierToProxyWithoutParser.entrySet()) {
+        for (final Entry<EbnfIdentifierName, EbnfParserCombinatorsProxy<C>> identifierNameAndProxy : this.identifierToProxyWithoutParser.entrySet()) {
             final EbnfParserCombinatorsProxy<C> proxy = identifierNameAndProxy.getValue();
             final EbnfIdentifierName name = identifierNameAndProxy.getKey();
 
-            if(null != proxy.parser) {
+            if (null != proxy.parser) {
                 throw new EbnfParserCombinatorException("Parser present for " + name + " while fixing outstanding identifier references");
             }
             proxy.setParser(
-                    this.ruleParser(name)
+                this.ruleParser(name)
             );
         }
     }
 
     void fixProxyParsers() {
-        for(final EbnfParserCombinatorProxyParser<C> proxyParser : this.proxyParsers) {
+        for (final EbnfParserCombinatorProxyParser<C> proxyParser : this.proxyParsers) {
             final IdentifierEbnfParserToken identifierParserToken = proxyParser.identifier;
             final EbnfIdentifierName name = identifierParserToken.value();
 
             final Parser<C> parser = EbnfParserCombinatorOptionalParser.unwrapIfNecessary(
-                    this.ruleParser(name)
+                this.ruleParser(name)
             );
 
             // dont need to re-wrap if was optional
             proxyParser.setParser(
-                    this.transformer.identifier(
-                            identifierParserToken,
-                            parser
-                    )
+                this.transformer.identifier(
+                    identifierParserToken,
+                    parser
+                )
             );
         }
     }
@@ -386,29 +388,29 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
         String text = null;
 
         final EbnfParserToken rangeBeginOrEnd = begin ?
-                range.begin() :
-                range.end();
+            range.begin() :
+            range.end();
 
         EbnfParserToken token = rangeBeginOrEnd;
         if (rangeBeginOrEnd.isIdentifier()) {
             token = this.tryFindNonIdentifierToken(
-                    rangeBeginOrEnd.cast(IdentifierEbnfParserToken.class)
-                            .value()
+                rangeBeginOrEnd.cast(IdentifierEbnfParserToken.class)
+                    .value()
             ).orElse(null);
         }
 
-        if (null != token ) {
-            if( token.isTerminal()) {
+        if (null != token) {
+            if (token.isTerminal()) {
                 // the raw value as #text will include the double quotes etc, so use #value
                 text = token.cast(TerminalEbnfParserToken.class)
-                        .value();
+                    .value();
             } else {
                 throw new EbnfParserCombinatorException(
-                        "Invalid range " +
-                                (begin? "begin" : "end") +
-                                ", expected identifier or terminal but got " + this.label(rangeBeginOrEnd) +
-                                "=" +
-                                rangeBeginOrEnd
+                    "Invalid range " +
+                        (begin ? "begin" : "end") +
+                        ", expected identifier or terminal but got " + this.label(rangeBeginOrEnd) +
+                        "=" +
+                        rangeBeginOrEnd
                 );
             }
         }
@@ -424,29 +426,29 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     Function<EbnfIdentifierName, Optional<Parser<C>>> nameToParser() {
         final Map<EbnfIdentifierName, Parser<C>> nameToParser = Maps.sorted();
 
-        for(final EbnfParserCombinatorsProxy<C> proxy : this.tokenToProxy.values()) {
-            if(null == proxy.parser) {
+        for (final EbnfParserCombinatorsProxy<C> proxy : this.tokenToProxy.values()) {
+            if (null == proxy.parser) {
                 throw new EbnfParserCombinatorException("Missing parser for " + proxy.token);
             }
 
             final EbnfParserToken token = proxy.token;
             EbnfIdentifierName name = null;
 
-            if(token.isIdentifier()) {
+            if (token.isIdentifier()) {
                 name = token.cast(IdentifierEbnfParserToken.class).value();
             }
-            if(token.isRule()) {
+            if (token.isRule()) {
                 name = token.cast(RuleEbnfParserToken.class)
-                        .identifier()
-                        .value();
+                    .identifier()
+                    .value();
             }
 
-            if(null != name) {
+            if (null != name) {
                 nameToParser.put(
-                        name,
-                        EbnfParserCombinatorOptionalParser.unwrapIfNecessary(
-                                proxy.parser
-                        )
+                    name,
+                    EbnfParserCombinatorOptionalParser.unwrapIfNecessary(
+                        proxy.parser
+                    )
                 );
             }
         }
@@ -454,9 +456,9 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
         return (n) -> {
             Optional<Parser<C>> parser = this.providedIdentifierToParser.apply(n);
 
-            if(false == parser.isPresent()) {
+            if (false == parser.isPresent()) {
                 parser = Optional.ofNullable(
-                        nameToParser.get(n)
+                    nameToParser.get(n)
                 );
             }
 
@@ -471,8 +473,8 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
      */
     void clear(final boolean ignoreCycles) {
         this.seen = ignoreCycles ?
-                null :
-                Sets.hash();
+            null :
+            Sets.hash();
     }
 
     // returns true if inside a cycle
@@ -494,9 +496,9 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
      */
     private String label(final EbnfParserToken token) {
         return token.getClass()
-                .getSimpleName()
-                .replace("Ebnf", "")
-                .replace(ParserToken.class.getSimpleName(), "");
+            .getSimpleName()
+            .replace("Ebnf", "")
+            .replace(ParserToken.class.getSimpleName(), "");
     }
 
     // Object...........................................................................................................
@@ -504,23 +506,23 @@ final class EbnfParserCombinatorContext<C extends ParserContext> implements Cont
     @Override
     public String toString() {
         return ToStringBuilder.empty()
-                .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
-                .label("nameToToken")
-                .value(this.nameToToken)
-                .label("tokenToProxy")
-                .value(this.tokenToProxy)
-                .label("ruleIdentifierNameToProxy")
-                .value(this.ruleIdentifierNameToProxy)
-                .label("identifierToProxyWithoutParser")
-                .value(this.identifierToProxyWithoutParser)
-                .label("providedIdentifierToProxy")
-                .value(this.providedIdentifierToParser)
-                .label("missingParserCount")
-                .value(this.missingParserCount)
-                .label("transformer")
-                .value(this.transformer)
-                .label("seen")
-                .value(this.seen)
-                .build();
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("nameToToken")
+            .value(this.nameToToken)
+            .label("tokenToProxy")
+            .value(this.tokenToProxy)
+            .label("ruleIdentifierNameToProxy")
+            .value(this.ruleIdentifierNameToProxy)
+            .label("identifierToProxyWithoutParser")
+            .value(this.identifierToProxyWithoutParser)
+            .label("providedIdentifierToProxy")
+            .value(this.providedIdentifierToParser)
+            .label("missingParserCount")
+            .value(this.missingParserCount)
+            .label("transformer")
+            .value(this.transformer)
+            .label("seen")
+            .value(this.seen)
+            .build();
     }
 }

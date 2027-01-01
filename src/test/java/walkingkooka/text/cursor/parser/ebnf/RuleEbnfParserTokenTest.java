@@ -31,33 +31,33 @@ public class RuleEbnfParserTokenTest extends ParentEbnfParserTokenTestCase<RuleE
     @Test
     public void testWithMissingIdentifierFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        assignment(), terminal1(), terminator()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                assignment(), terminal1(), terminator()
+            )
         );
     }
 
     @Test
     public void testWithMissingIdentifierFails2() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        terminal1(), assignment(), identifier1(), terminator()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                terminal1(), assignment(), identifier1(), terminator()
+            )
         );
     }
 
     @Test
     public void testWithMissingTokenFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        identifier1(), assignment(), terminator()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                identifier1(), assignment(), terminator()
+            )
         );
     }
 
@@ -136,19 +136,19 @@ public class RuleEbnfParserTokenTest extends ParentEbnfParserTokenTestCase<RuleE
         }.accept(rule);
         this.checkEquals("13613542138421394213842742", b.toString());
         this.checkEquals(Lists.<Object>of(rule, rule, rule,
-                        identifier, identifier, identifier, identifier, identifier,
-                        assignment, assignment, assignment, assignment, assignment,
-                        terminal, terminal, terminal, terminal, terminal,
-                        terminator, terminator, terminator, terminator, terminator,
-                        rule, rule, rule),
-                visited,
-                "visited");
+                identifier, identifier, identifier, identifier, identifier,
+                assignment, assignment, assignment, assignment, assignment,
+                terminal, terminal, terminal, terminal, terminal,
+                terminator, terminator, terminator, terminator, terminator,
+                rule, rule, rule),
+            visited,
+            "visited");
     }
 
     @Override
     public RuleEbnfParserToken createDifferentToken() {
         return this.createToken("xyz=qrs;",
-                identifier("xyz"), assignment(), identifier("qrs"), terminator());
+            identifier("xyz"), assignment(), identifier("qrs"), terminator());
     }
 
     @Override

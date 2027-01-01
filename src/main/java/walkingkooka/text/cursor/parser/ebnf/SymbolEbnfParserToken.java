@@ -25,8 +25,8 @@ final public class SymbolEbnfParserToken extends LeafEbnfParserToken<String> {
 
     static SymbolEbnfParserToken with(final String symbol, final String text) {
         return new SymbolEbnfParserToken(
-                CharSequences.failIfNullOrEmpty(symbol, "symbol"),
-                checkText(text)
+            CharSequences.failIfNullOrEmpty(symbol, "symbol"),
+            checkText(text)
         );
     }
 

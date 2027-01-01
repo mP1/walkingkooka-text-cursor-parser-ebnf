@@ -26,14 +26,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * Mixing testing interface for {@link EbnfParserContext}
  */
 public interface EbnfParserContextTesting2<C extends EbnfParserContext> extends EbnfParserContextTesting,
-        ParserContextTesting2<C> {
+    ParserContextTesting2<C> {
 
     @Test
     default void testLocaleFails() {
         assertThrows(
-                UnsupportedOperationException.class,
-                () -> this.createContext()
-                        .locale()
+            UnsupportedOperationException.class,
+            () -> this.createContext()
+                .locale()
         );
     }
 

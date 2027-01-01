@@ -33,8 +33,8 @@ public final class OptionalEbnfParserToken extends ParentEbnfParserToken {
     private OptionalEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
         ParserToken.filterWithoutNoiseAndCheckCount(
-                tokens,
-                1
+            tokens,
+            1
         );
     }
 
@@ -43,9 +43,9 @@ public final class OptionalEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public OptionalEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                OptionalEbnfParserToken::new
+            this,
+            children,
+            OptionalEbnfParserToken::new
         );
     }
 

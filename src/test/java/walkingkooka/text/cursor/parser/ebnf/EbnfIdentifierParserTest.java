@@ -33,7 +33,7 @@ public final class EbnfIdentifierParserTest extends EbnfParserTestCase3<Identifi
     @Override
     IdentifierEbnfParserToken token(final String text) {
         return IdentifierEbnfParserToken.with(
-                EbnfIdentifierName.with(this.text()),
-                text);
+            EbnfIdentifierName.with(this.text()),
+            text);
     }
 }

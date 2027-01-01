@@ -46,8 +46,8 @@ abstract class LeafEbnfParserToken<T> extends EbnfParserToken implements HasValu
     @Override
     public ParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.leafSetChildren(
-                this,
-                children
+            this,
+            children
         );
     }
 

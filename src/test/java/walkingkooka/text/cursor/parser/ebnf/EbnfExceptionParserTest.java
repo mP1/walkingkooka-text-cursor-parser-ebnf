@@ -26,10 +26,10 @@ public final class EbnfExceptionParserTest extends EbnfParserTestCase2<Exception
     @Test
     public void testParseExceptionFails() {
         this.parseThrowsInvalidCharacterException(
-                EXCEPTION,
-                '-',
-                1,
-                1
+            EXCEPTION,
+            '-',
+            1,
+            1
         );
     }
 
@@ -37,12 +37,12 @@ public final class EbnfExceptionParserTest extends EbnfParserTestCase2<Exception
     public void testParseCommentIdentifierExceptionIdentifier() {
         final String text = COMMENT1 + IDENTIFIER1 + EXCEPTION + IDENTIFIER2;
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        comment1(), this.identifier1(), exceptionToken(), this.identifier2()
-                ),
-                text
+                comment1(), this.identifier1(), exceptionToken(), this.identifier2()
+            ),
+            text
         );
     }
 
@@ -50,12 +50,12 @@ public final class EbnfExceptionParserTest extends EbnfParserTestCase2<Exception
     public void testParseWhitespaceIdentifierExceptionIdentifier() {
         final String text = WHITESPACE1 + IDENTIFIER1 + EXCEPTION + IDENTIFIER2;
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        whitespace1(), this.identifier1(), exceptionToken(), this.identifier2()
-                ),
-                text
+                whitespace1(), this.identifier1(), exceptionToken(), this.identifier2()
+            ),
+            text
         );
     }
 
@@ -63,56 +63,56 @@ public final class EbnfExceptionParserTest extends EbnfParserTestCase2<Exception
     public void testParseIdentifierExceptionWhitespaceIdentifier() {
         final String text = IDENTIFIER1 + EXCEPTION + WHITESPACE1 + IDENTIFIER2;
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        identifier1(), exceptionToken(), whitespace1(), this.identifier2()
-                ),
-                text
+                identifier1(), exceptionToken(), whitespace1(), this.identifier2()
+            ),
+            text
         );
     }
 
     @Test
     public void testParseIdentifierExceptionCommentIdentifier() {
         final String text = IDENTIFIER1 + EXCEPTION + COMMENT1 + IDENTIFIER2;
-        
+
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        identifier1(), exceptionToken(), comment1(), this.identifier2()
-                ),
-                text
+                identifier1(), exceptionToken(), comment1(), this.identifier2()
+            ),
+            text
         );
     }
 
     @Test
     public void testParseIdentifierExceptionIdentifierWhitespace() {
         final String text = IDENTIFIER1 + EXCEPTION + IDENTIFIER2;
-        
+
         this.parseAndCheck(
-                text + WHITESPACE1,
-                this.token(
-                        text, 
-                        identifier1(), exceptionToken(), this.identifier2()
-                ),
+            text + WHITESPACE1,
+            this.token(
                 text,
-                WHITESPACE1
+                identifier1(), exceptionToken(), this.identifier2()
+            ),
+            text,
+            WHITESPACE1
         );
     }
 
     @Test
     public void testParseIdentifierExceptionIdentifierComment() {
         final String text = IDENTIFIER1 + EXCEPTION + IDENTIFIER2;
-        
+
         this.parseAndCheck(
-                text + COMMENT1,
-                this.token(
-                        text, 
-                        identifier1(), exceptionToken(), this.identifier2()
-                ),
+            text + COMMENT1,
+            this.token(
                 text,
-                COMMENT1
+                identifier1(), exceptionToken(), this.identifier2()
+            ),
+            text,
+            COMMENT1
         );
     }
 

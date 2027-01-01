@@ -36,8 +36,8 @@ final class EbnfParserCombinatorsProxy<C extends ParserContext> {
     static <C extends ParserContext> EbnfParserCombinatorsProxy<C> with(final EbnfParserToken token,
                                                                         final EbnfParserCombinatorContext<C> context) {
         return new EbnfParserCombinatorsProxy<>(
-                Objects.requireNonNull(token, "token"),
-                Objects.requireNonNull(context, "context")
+            Objects.requireNonNull(token, "token"),
+            Objects.requireNonNull(context, "context")
         );
     }
 
@@ -65,7 +65,7 @@ final class EbnfParserCombinatorsProxy<C extends ParserContext> {
 
     Optional<Parser<C>> firstChildParser() {
         return this.childParsers()
-                .map(this::firstChildParserOnly);
+            .map(this::firstChildParserOnly);
     }
 
     private Parser<C> firstChildParserOnly(final List<Parser<C>> parsers) {
@@ -88,9 +88,9 @@ final class EbnfParserCombinatorsProxy<C extends ParserContext> {
         if (null == this.parser) {
             if (this.context.add(this)) {
                 EbnfParserCombinatorsTransformEbnfParserTokenVisitor.transform(
-                        this.token,
-                        this,
-                        this.context
+                    this.token,
+                    this,
+                    this.context
                 );
             }
         }

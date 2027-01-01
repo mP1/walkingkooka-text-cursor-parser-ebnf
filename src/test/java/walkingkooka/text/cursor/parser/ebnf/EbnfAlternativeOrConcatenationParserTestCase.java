@@ -30,9 +30,9 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final T token = this.token(text);
 
         this.parseAndCheck(
-                text,
-                token,
-                text
+            text,
+            token,
+            text
         );
     }
 
@@ -41,12 +41,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = WHITESPACE1 + IDENTIFIER1 + this.separator() + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        whitespace1(), identifier1(), this.separatorCharToken(), identifier2()
-                ),
-                text
+                whitespace1(), identifier1(), this.separatorCharToken(), identifier2()
+            ),
+            text
         );
     }
 
@@ -54,8 +54,8 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
     public final void testParseWhitespaceIdentifierWhitespace() {
         final String text = WHITESPACE1 + IDENTIFIER1 + WHITESPACE2 + this.separator() + IDENTIFIER2;
         this.parseAndCheck(text,
-                this.token(text, whitespace1(), identifier1(), whitespace2(), this.separatorCharToken(), identifier2()),
-                text);
+            this.token(text, whitespace1(), identifier1(), whitespace2(), this.separatorCharToken(), identifier2()),
+            text);
     }
 
     @Test
@@ -63,12 +63,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = WHITESPACE1 + IDENTIFIER1 + WHITESPACE2 + this.separator() + WHITESPACE1 + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        whitespace1(), identifier1(), whitespace2(), this.separatorCharToken(), whitespace1(), identifier2()
-                ),
-                text
+                whitespace1(), identifier1(), whitespace2(), this.separatorCharToken(), whitespace1(), identifier2()
+            ),
+            text
         );
     }
 
@@ -77,13 +77,13 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = WHITESPACE1 + IDENTIFIER1 + WHITESPACE2 + this.separator() + WHITESPACE1 + IDENTIFIER2;
 
         this.parseAndCheck(
-                text + WHITESPACE2,
-                this.token(
-                        text,
-                        whitespace1(), identifier1(), whitespace2(), this.separatorCharToken(), whitespace1(), identifier2()
-                ),
+            text + WHITESPACE2,
+            this.token(
                 text,
-                WHITESPACE2
+                whitespace1(), identifier1(), whitespace2(), this.separatorCharToken(), whitespace1(), identifier2()
+            ),
+            text,
+            WHITESPACE2
         );
     }
 
@@ -92,12 +92,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = COMMENT1 + IDENTIFIER1 + this.separator() + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        comment1(), identifier1(), this.separatorCharToken(), identifier2()
-                ),
-                text
+                comment1(), identifier1(), this.separatorCharToken(), identifier2()
+            ),
+            text
         );
     }
 
@@ -106,12 +106,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = COMMENT1 + IDENTIFIER1 + COMMENT2 + this.separator() + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        comment1(), identifier1(), comment2(), this.separatorCharToken(), identifier2()
-                ),
-                text
+                comment1(), identifier1(), comment2(), this.separatorCharToken(), identifier2()
+            ),
+            text
         );
     }
 
@@ -120,12 +120,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = COMMENT1 + IDENTIFIER1 + COMMENT2 + this.separator() + COMMENT1 + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        comment1(), identifier1(), comment2(), this.separatorCharToken(), comment1(), identifier2()
-                ),
-                text
+                comment1(), identifier1(), comment2(), this.separatorCharToken(), comment1(), identifier2()
+            ),
+            text
         );
     }
 
@@ -134,13 +134,13 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = COMMENT1 + IDENTIFIER1 + COMMENT2 + this.separator() + COMMENT1 + IDENTIFIER2;
 
         this.parseAndCheck(
-                text + COMMENT2,
-                this.token(
-                        text,
-                        comment1(), identifier1(), comment2(), this.separatorCharToken(), comment1(), identifier2()
-                ),
+            text + COMMENT2,
+            this.token(
                 text,
-                COMMENT2
+                comment1(), identifier1(), comment2(), this.separatorCharToken(), comment1(), identifier2()
+            ),
+            text,
+            COMMENT2
         );
     }
 
@@ -149,12 +149,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = WHITESPACE1 + COMMENT1 + IDENTIFIER1 + this.separator() + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        whitespace1(), comment1(), identifier1(), this.separatorCharToken(), identifier2()
-                ),
-                text
+                whitespace1(), comment1(), identifier1(), this.separatorCharToken(), identifier2()
+            ),
+            text
         );
     }
 
@@ -163,12 +163,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = WHITESPACE1 + COMMENT1 + WHITESPACE2 + IDENTIFIER1 + this.separator() + IDENTIFIER2;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        whitespace1(), comment1(), whitespace2(), identifier1(), this.separatorCharToken(), identifier2()
-                ),
-                text
+                whitespace1(), comment1(), whitespace2(), identifier1(), this.separatorCharToken(), identifier2()
+            ),
+            text
         );
     }
 
@@ -177,12 +177,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = IDENTIFIER1 + this.separator() + IDENTIFIER2 + this.separator() + IDENTIFIER3;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        identifier1(), this.separatorCharToken(), identifier2(), this.separatorCharToken(), identifier3()
-                ),
-                text
+                identifier1(), this.separatorCharToken(), identifier2(), this.separatorCharToken(), identifier3()
+            ),
+            text
         );
     }
 
@@ -191,12 +191,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = IDENTIFIER1 + this.separator() + IDENTIFIER2 + this.separator() + this.whitespace1() + IDENTIFIER3;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        identifier1(), this.separatorCharToken(), identifier2(), this.separatorCharToken(), this.whitespace1(), identifier3()
-                ),
-                text
+                identifier1(), this.separatorCharToken(), identifier2(), this.separatorCharToken(), this.whitespace1(), identifier3()
+            ),
+            text
         );
     }
 
@@ -205,12 +205,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = IDENTIFIER1 + this.separator() + IDENTIFIER2 + this.whitespace1() + this.separator() + this.whitespace2() + IDENTIFIER3;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        identifier1(), this.separatorCharToken(), identifier2(), this.whitespace1(), this.separatorCharToken(), this.whitespace2(), identifier3()
-                ),
-                text
+                identifier1(), this.separatorCharToken(), identifier2(), this.whitespace1(), this.separatorCharToken(), this.whitespace2(), identifier3()
+            ),
+            text
         );
     }
 
@@ -219,12 +219,12 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
         final String text = IDENTIFIER1 + this.separator() + IDENTIFIER2 + this.whitespace1() + this.separator() + IDENTIFIER3;
 
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        identifier1(), this.separatorCharToken(), identifier2(), this.whitespace1(), this.separatorCharToken(), identifier3()
-                ),
-                text
+                identifier1(), this.separatorCharToken(), identifier2(), this.whitespace1(), this.separatorCharToken(), identifier3()
+            ),
+            text
         );
     }
 
@@ -243,9 +243,9 @@ public abstract class EbnfAlternativeOrConcatenationParserTestCase<T extends Ebn
     @Override
     final T token(final String text) {
         return this.token(text,
-                identifier1(),
-                separatorCharToken(),
-                identifier2());
+            identifier1(),
+            separatorCharToken(),
+            identifier2());
     }
 
     final T token(final String text,

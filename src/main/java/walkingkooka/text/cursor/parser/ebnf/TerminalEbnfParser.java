@@ -31,7 +31,7 @@ import java.util.Optional;
  * Handles parsing a terminal literal, including support for backslash escape sequence and unicode sequences.
  */
 final class TerminalEbnfParser implements Parser<EbnfParserContext>,
-        RequiredParser<EbnfParserContext> {
+    RequiredParser<EbnfParserContext> {
 
     /**
      * Singleton instance
@@ -120,8 +120,8 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
                 // closing quote character...
                 if (open == c) {
                     result = TerminalEbnfParserToken.with(
-                            raw.toString(),
-                            start.textBetween().toString());
+                        raw.toString(),
+                        start.textBetween().toString());
                     break;
                 }
                 if ('\\' == c) {
@@ -141,10 +141,10 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
         final TextCursorLineInfo lineInfo = cursor.lineInfo();
         // If the line has no next character to report, use the one just consumed at its absolute offset.
         return lineInfo.invalidCharacterException()
-                .orElseGet(() -> new InvalidCharacterException(
-                        cursor.text(),
-                        lineInfo.textOffset() - 1
-                )).setLabel(Optional.of(label));
+            .orElseGet(() -> new InvalidCharacterException(
+                cursor.text(),
+                lineInfo.textOffset() - 1
+            )).setLabel(Optional.of(label));
     }
 
     public String toString() {

@@ -29,60 +29,60 @@ public abstract class ParentEbnfParserTokenTestCase2<T extends ParentEbnfParserT
     @Test
     public final void testWithOnlyCommentsFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        this.comment1(), this.comment2()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                this.comment1(), this.comment2()
+            )
         );
     }
 
     @Test
     public final void testWithOnlySymbolsFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        symbol("a"),
-                        symbol("z")
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                symbol("a"),
+                symbol("z")
+            )
         );
     }
 
     @Test
     public final void testWithOnlyWhitespaceFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        this.whitespace("   "),
-                        this.whitespace(" ")
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                this.whitespace("   "),
+                this.whitespace(" ")
+            )
         );
     }
 
     @Test
     public final void testWithOnlyCommentsSymbolsWhitespaceFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        this.comment1(),
-                        symbol("2"),
-                        this.whitespace("   ")
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                this.comment1(),
+                symbol("2"),
+                this.whitespace("   ")
+            )
         );
     }
 
     @Test
     public final void testWithOnlyCommentWhitespaceFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        this.whitespace("   "),
-                        this.whitespace(" ")
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                this.whitespace("   "),
+                this.whitespace(" ")
+            )
         );
     }
 }

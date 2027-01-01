@@ -28,7 +28,7 @@ import walkingkooka.text.CaseSensitivity;
  * An identifier.
  */
 final public class EbnfIdentifierName implements Name,
-        Comparable<EbnfIdentifierName> {
+    Comparable<EbnfIdentifierName> {
 
     /**
      * <pre>
@@ -52,22 +52,22 @@ final public class EbnfIdentifierName implements Name,
      * </pre>
      */
     final static CharPredicate PART = CharPredicateBuilder.empty()
-            .or(INITIAL)
-            .any("0123456789")
-            .any("_")
-            .build();
+        .or(INITIAL)
+        .any("0123456789")
+        .any("_")
+        .build();
 
     /**
      * Factory that creates a {@link EbnfIdentifierName}
      */
     public static EbnfIdentifierName with(final String name) {
         return new EbnfIdentifierName(
-                CharPredicates.failIfNullOrEmptyOrInitialAndPartFalse(
-                        name,
-                        "Identifier",
-                        INITIAL,
-                        PART
-                )
+            CharPredicates.failIfNullOrEmptyOrInitialAndPartFalse(
+                name,
+                "Identifier",
+                INITIAL,
+                PART
+            )
         );
     }
 
@@ -96,8 +96,8 @@ final public class EbnfIdentifierName implements Name,
     @Override
     public boolean equals(final Object other) {
         return this == other ||
-                other instanceof EbnfIdentifierName &&
-                        this.equals0(Cast.to(other));
+            other instanceof EbnfIdentifierName &&
+                this.equals0(Cast.to(other));
     }
 
     private boolean equals0(final EbnfIdentifierName other) {

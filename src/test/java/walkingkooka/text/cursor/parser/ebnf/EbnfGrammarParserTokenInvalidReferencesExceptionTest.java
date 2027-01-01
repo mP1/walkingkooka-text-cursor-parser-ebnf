@@ -29,8 +29,8 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class EbnfGrammarParserTokenInvalidReferencesExceptionTest implements ClassTesting2<EbnfGrammarParserTokenInvalidReferencesException>,
-        ThrowableTesting,
-        ToStringTesting {
+    ThrowableTesting,
+    ToStringTesting {
 
     @SuppressWarnings("ThrowableNotThrown")
     @Test
@@ -50,8 +50,8 @@ public final class EbnfGrammarParserTokenInvalidReferencesExceptionTest implemen
         final Set<EbnfIdentifierName> references = this.references();
         final EbnfGrammarParserTokenInvalidReferencesException exception = new EbnfGrammarParserTokenInvalidReferencesException(message, references);
         this.getMessageAndCheck(
-                exception,
-                message
+            exception,
+            message
         );
         this.checkEquals(references, exception.references(), "references");
     }

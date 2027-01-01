@@ -61,7 +61,7 @@ import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<FakeParserContext>, FakeParserContext>,
-        PublicStaticHelperTesting<EbnfParserCombinators> {
+    PublicStaticHelperTesting<EbnfParserCombinators> {
 
     private final static String FILENAME = "File123.txt";
 
@@ -79,29 +79,29 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = \"abc\";",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = \"abc\";",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
                                                           final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -111,8 +111,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String text = "terminal-text-123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=\"terminal-text-123\";\n", // grammar
-                text
+            "TEST=\"terminal-text-123\";\n", // grammar
+            text
         );
     }
 
@@ -124,37 +124,37 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = \"abc\" | \"def\";",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
-                    @Override
-                    public Parser<FakeParserContext> alternatives(final AlternativeEbnfParserToken token,
-                                                                  final Parser<FakeParserContext> parser) {
-                        b.append("ALTERNATIVES " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+            "TEST = \"abc\" | \"def\";",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
+                @Override
+                public Parser<FakeParserContext> alternatives(final AlternativeEbnfParserToken token,
                                                               final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                    b.append("ALTERNATIVES " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "TERMINAL \"def\"\n" +
-                        "ALTERNATIVES \"abc\" | \"def\"\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "TERMINAL \"def\"\n" +
+                "ALTERNATIVES \"abc\" | \"def\"\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -163,9 +163,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformAlternativeOptionalFails() {
         this.parseGrammarAndGetParserThrows(
-                "OPTIONAL = [\"optional-xyz\"];\n" +
-                        "TEST     =   \"abc\" | OPTIONAL;",
-                new EbnfParserCombinatorException("Alternatives got 1 optional(s) expected 0, OPTIONAL")
+            "OPTIONAL = [\"optional-xyz\"];\n" +
+                "TEST     =   \"abc\" | OPTIONAL;",
+            new EbnfParserCombinatorException("Alternatives got 1 optional(s) expected 0, OPTIONAL")
         );
     }
 
@@ -176,14 +176,14 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
 
         final String text = "abc";
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text
+            parser,
+            text
         );
 
         final String text2 = "xyz";
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text2
+            parser,
+            text2
         );
     }
 
@@ -194,14 +194,14 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
 
         final String text = "abc";
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text
+            parser,
+            text
         );
 
         final String text2 = "xyz";
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text2
+            parser,
+            text2
         );
     }
 
@@ -213,37 +213,37 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = \"abc\" , \"def\";",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
-                    @Override
-                    public Parser<FakeParserContext> concatenation(final ConcatenationEbnfParserToken token,
-                                                                   final Parser<FakeParserContext> parser) {
-                        b.append("CONCAT " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+            "TEST = \"abc\" , \"def\";",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
+                @Override
+                public Parser<FakeParserContext> concatenation(final ConcatenationEbnfParserToken token,
+                                                               final Parser<FakeParserContext> parser) {
+                    b.append("CONCAT " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "TERMINAL \"def\"\n" +
-                        "CONCAT \"abc\" , \"def\"\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "TERMINAL \"def\"\n" +
+                "CONCAT \"abc\" , \"def\"\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -257,13 +257,13 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String concatText = text1 + text2;
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                concatText,
-                sequence(
-                        this.string(text1),
-                        this.string(text2)
-                ),
-                concatText
+            parser,
+            concatText,
+            sequence(
+                this.string(text1),
+                this.string(text2)
+            ),
+            concatText
         );
     }
 
@@ -278,14 +278,14 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String concatText = text1 + text2 + text3;
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                concatText,
-                sequence(
-                        this.string(text1),
-                        this.string(text2),
-                        this.string(text3)
-                ),
-                concatText
+            parser,
+            concatText,
+            sequence(
+                this.string(text1),
+                this.string(text2),
+                this.string(text3)
+            ),
+            concatText
         );
     }
 
@@ -298,12 +298,12 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
 
         // optional absent
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text2,
-                sequence(
-                        this.string(text2)
-                ),
-                text2
+            parser,
+            text2,
+            sequence(
+                this.string(text2)
+            ),
+            text2
         );
     }
 
@@ -318,13 +318,13 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
 
         // optional present
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                concatText,
-                sequence(
-                        this.string(text1),
-                        this.string(text2)
-                ),
-                concatText
+            parser,
+            concatText,
+            sequence(
+                this.string(text1),
+                this.string(text2)
+            ),
+            concatText
         );
     }
 
@@ -334,9 +334,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfMissingOptionalIdentifierTerminalThenIdentifierTerminal() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"a\";\n" +
-                        "LAST    =   \"z\";\n" +
-                        "TEST    =   [INITIAL], LAST;"
+            "INITIAL =   \"a\";\n" +
+                "LAST    =   \"z\";\n" +
+                "TEST    =   [INITIAL], LAST;"
         );
 
         final ParserToken z = this.string("z");
@@ -346,11 +346,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                sequence(z),
-                text,
-                after
+            parser,
+            text + after,
+            sequence(z),
+            text,
+            after
         );
     }
 
@@ -360,9 +360,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfMissingOptionalIdentifierTerminalThenIdentifierTerminal2() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   [\"a\"];\n" +
-                        "LAST    =   \"z\";\n" +
-                        "TEST    =   INITIAL, LAST;"
+            "INITIAL =   [\"a\"];\n" +
+                "LAST    =   \"z\";\n" +
+                "TEST    =   INITIAL, LAST;"
         );
 
         final ParserToken z = this.string("z");
@@ -372,11 +372,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                sequence(z),
-                text,
-                after
+            parser,
+            text + after,
+            sequence(z),
+            text,
+            after
         );
     }
 
@@ -386,9 +386,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierTerminalThenMissingOptionalIdentifierTerminal() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"a\";\n" +
-                        "LAST    =   [\"z\"];\n" +
-                        "TEST    =   INITIAL, LAST;"
+            "INITIAL =   \"a\";\n" +
+                "LAST    =   [\"z\"];\n" +
+                "TEST    =   INITIAL, LAST;"
         );
 
         final ParserToken a = this.string("a");
@@ -398,13 +398,13 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                sequence(
-                        a
-                ),
-                text,
-                after
+            parser,
+            text + after,
+            sequence(
+                a
+            ),
+            text,
+            after
         );
     }
 
@@ -414,9 +414,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierTerminalThenOptionalIdentifierTerminal() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"a\";\n" +
-                        "LAST    =   [\"z\"];\n" +
-                        "TEST    =   INITIAL , LAST;"
+            "INITIAL =   \"a\";\n" +
+                "LAST    =   [\"z\"];\n" +
+                "TEST    =   INITIAL , LAST;"
         );
 
         final ParserToken a = this.string("a");
@@ -427,14 +427,14 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                sequence(
-                        a,
-                        z
-                ),
-                text,
-                after
+            parser,
+            text + after,
+            sequence(
+                a,
+                z
+            ),
+            text,
+            after
         );
     }
 
@@ -444,9 +444,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierAlternativesThenIdentifierAlternativesThenRepeatingIdentifierAlternatives() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"i\" | \"j\" | \"k\";\n" +
-                        "PART    =   \"p\" | \"q\" | \"r\";\n" +
-                        "TEST    =   INITIAL , PART , {PART};"
+            "INITIAL =   \"i\" | \"j\" | \"k\";\n" +
+                "PART    =   \"p\" | \"q\" | \"r\";\n" +
+                "TEST    =   INITIAL , PART , {PART};"
         );
 
         final ParserToken i = this.string("i");
@@ -458,18 +458,18 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         final ParserToken repeatedQ = ParserTokens.repeated(
-                Lists.of(q),
-                "q"
+            Lists.of(q),
+            "q"
         );
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                sequence(
-                        i, p, repeatedQ
-                ),
-                text,
-                after
+            parser,
+            text + after,
+            sequence(
+                i, p, repeatedQ
+            ),
+            text,
+            after
         );
     }
 
@@ -479,9 +479,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierAlternativesThenIdentifierAlternativesThenRepeatingIdentifierAlternatives2() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"i\" | \"j\" | \"k\";\n" +
-                        "PART    =   \"p\" | \"q\" | \"r\";\n" +
-                        "TEST    =   INITIAL , PART , {PART};"
+            "INITIAL =   \"i\" | \"j\" | \"k\";\n" +
+                "PART    =   \"p\" | \"q\" | \"r\";\n" +
+                "TEST    =   INITIAL , PART , {PART};"
         );
 
         final ParserToken i = this.string("i");
@@ -493,20 +493,20 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         final ParserToken repeatedQ = ParserTokens.repeated(
-                Lists.of(
-                        q, q, q
-                ),
-                "qqq"
+            Lists.of(
+                q, q, q
+            ),
+            "qqq"
         );
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                sequence(
-                        i, p, repeatedQ
-                ),
-                text,
-                after
+            parser,
+            text + after,
+            sequence(
+                i, p, repeatedQ
+            ),
+            text,
+            after
         );
     }
 
@@ -516,37 +516,37 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierAlternativesThenIdentifierAlternativesThenRepeatingIdentifierAlternativesWhenNone() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"i\" | \"j\" | \"k\";\n" +
-                        "PART    =   \"p\" | \"q\" | \"r\";\n" +
-                        "TEST    =   INITIAL , PART , {PART};"
+            "INITIAL =   \"i\" | \"j\" | \"k\";\n" +
+                "PART    =   \"p\" | \"q\" | \"r\";\n" +
+                "TEST    =   INITIAL , PART , {PART};"
         );
 
         this.parseFailAndCheck(
-                parser,
-                "D123"
+            parser,
+            "D123"
         );
     }
 
     @Test
     public void testTransformConcatOfIdentifierTerminalThenIdentifierTerminalThenMissingRepeatingIdentifierTerminalThenMissingOptionalIdentifierTerminal() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"Initial\";\n" +
-                        "PART    =   \"Part\";\n" +
-                        "LAST    =   [ \"Last\" ];\n" +
-                        "TEST    =   INITIAL, PART, {PART}, LAST;"
+            "INITIAL =   \"Initial\";\n" +
+                "PART    =   \"Part\";\n" +
+                "LAST    =   [ \"Last\" ];\n" +
+                "TEST    =   INITIAL, PART, {PART}, LAST;"
         );
 
         final String text = "InitialPart";
 
         this.parseAndCheck(
-                parser,
-                text,
-                sequence(
-                        string("Initial"),
-                        string("Part")
-                ),
-                text,
-                ""
+            parser,
+            text,
+            sequence(
+                string("Initial"),
+                string("Part")
+            ),
+            text,
+            ""
         );
     }
 
@@ -558,10 +558,10 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierTerminalThenIdentifierTerminalThenRepeatingIdentifierTerminalThenMissingOptionalIdentifierTerminal() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"Initial\";\n" +
-                        "PART    =   \"Part\";\n" +
-                        "LAST    =   [ \"Last\" ];\n" +
-                        "TEST    =   INITIAL, PART, {PART}, LAST;"
+            "INITIAL =   \"Initial\";\n" +
+                "PART    =   \"Part\";\n" +
+                "LAST    =   [ \"Last\" ];\n" +
+                "TEST    =   INITIAL, PART, {PART}, LAST;"
         );
 
         final ParserToken initial = this.string("Initial");
@@ -572,20 +572,20 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         final ParserToken repeatedPart = ParserTokens.repeated(
-                Lists.of(part),
-                "Part"
+            Lists.of(part),
+            "Part"
         );
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                initialPartPart + after,
-                sequence(
-                        initial,
-                        part,
-                        repeatedPart
-                ),
-                initialPartPart,
-                after
+            parser,
+            initialPartPart + after,
+            sequence(
+                initial,
+                part,
+                repeatedPart
+            ),
+            initialPartPart,
+            after
         );
     }
 
@@ -597,10 +597,10 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformConcatOfIdentifierTerminalThenIdentifierTerminalThenRepeatingIdentifierTerminalThenPresentOptionalIdentifierTerminal() {
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser(
-                "INITIAL =   \"Initial\";\n" +
-                        "PART    =   \"Part\";\n" +
-                        "LAST    =   [ \"Last\" ];\n" +
-                        "TEST    =   INITIAL, PART, {PART}, LAST;"
+            "INITIAL =   \"Initial\";\n" +
+                "PART    =   \"Part\";\n" +
+                "LAST    =   [ \"Last\" ];\n" +
+                "TEST    =   INITIAL, PART, {PART}, LAST;"
         );
 
         final ParserToken initial = this.string("Initial");
@@ -612,22 +612,22 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "!!!";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                initialPartPartLast + after,
-                sequence(
-                        initial,
+            parser,
+            initialPartPartLast + after,
+            sequence(
+                initial,
+                part,
+                ParserTokens.repeated(
+                    Lists.of(
                         part,
-                        ParserTokens.repeated(
-                                Lists.of(
-                                        part,
-                                        part
-                                ),
-                                "PartPart"
-                        ),
-                        last
+                        part
+                    ),
+                    "PartPart"
                 ),
-                initialPartPartLast,
-                after
+                last
+            ),
+            initialPartPartLast,
+            after
         );
     }
 
@@ -639,38 +639,38 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = \"abc\" - \"def\";",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = \"abc\" - \"def\";",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> exception(final ExceptionEbnfParserToken token,
-                                                               final Parser<FakeParserContext> parser) {
-                        b.append("EXCEPTION " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                @Override
+                public Parser<FakeParserContext> exception(final ExceptionEbnfParserToken token,
+                                                           final Parser<FakeParserContext> parser) {
+                    b.append("EXCEPTION " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "TERMINAL \"def\"\n" +
-                        "EXCEPTION \"abc\" - \"def\"\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "TERMINAL \"def\"\n" +
+                "EXCEPTION \"abc\" - \"def\"\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -679,9 +679,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testParseGrammarExceptionOptionalTerminalTerminalFails() {
         this.parseGrammarAndGetParserThrows(
-                "OPTIONAL=[\"1\"];\n" +
-                        "TEST=OPTIONAL - \"2\";",
-                new EbnfParserCombinatorException("Exception left must not be optional got OPTIONAL")
+            "OPTIONAL=[\"1\"];\n" +
+                "TEST=OPTIONAL - \"2\";",
+            new EbnfParserCombinatorException("Exception left must not be optional got OPTIONAL")
         );
     }
 
@@ -690,9 +690,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testParseGrammarExceptionTerminalOptionalTerminalFails() {
         this.parseGrammarAndGetParserThrows(
-                "OPTIONAL=[\"2\"];\n" +
-                        "TEST=\"1\" - OPTIONAL;",
-                new EbnfParserCombinatorException("Exception right must not be optional got \"1\"")
+            "OPTIONAL=[\"2\"];\n" +
+                "TEST=\"1\" - OPTIONAL;",
+            new EbnfParserCombinatorException("Exception right must not be optional got \"1\"")
         );
     }
 
@@ -700,8 +700,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformExceptionTerminalTerminal() {
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=ONLY_LETTERS - \"abc\";",
-                "xyz"
+            "TEST=ONLY_LETTERS - \"abc\";",
+            "xyz"
         );
     }
 
@@ -709,8 +709,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformExceptionTerminalTerminal2() {
         this.parseGrammarGetParsersThenParseFail(
-                "TEST=ONLY_LETTERS - \"abc\";",
-                "abc"
+            "TEST=ONLY_LETTERS - \"abc\";",
+            "abc"
         );
     }
 
@@ -722,37 +722,37 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = (\"abc\");",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = (\"abc\");",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> group(final GroupEbnfParserToken token,
-                                                           final Parser<FakeParserContext> parser) {
-                        b.append("GROUP " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                @Override
+                public Parser<FakeParserContext> group(final GroupEbnfParserToken token,
+                                                       final Parser<FakeParserContext> parser) {
+                    b.append("GROUP " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "GROUP (\"abc\")\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "GROUP (\"abc\")\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -760,8 +760,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformGroupOptionalTerminal() {
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=([\"Hello\"]);", // grammar
-                "Hello"
+            "TEST=([\"Hello\"]);", // grammar
+            "Hello"
         );
     }
 
@@ -769,8 +769,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformGroupTerminal() {
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=(\"Hello\");", // grammar
-                "Hello"
+            "TEST=(\"Hello\");", // grammar
+            "Hello"
         );
     }
 
@@ -783,39 +783,39 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "BACK_REFERENCE = \"abc\";  \n" +
-                        "TEST = BACK_REFERENCE;\n",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "BACK_REFERENCE = \"abc\";  \n" +
+                "TEST = BACK_REFERENCE;\n",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
-                                                                final Parser<FakeParserContext> parser) {
-                        b.append("IDENTIFIER " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE " + token.toString().replace("\n", "") + "\n");
-                        return parser;
-                    }
+                @Override
+                public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
+                                                            final Parser<FakeParserContext> parser) {
+                    b.append("IDENTIFIER " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE " + token.toString().replace("\n", "") + "\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "RULE BACK_REFERENCE = \"abc\";\n" +
-                        "IDENTIFIER BACK_REFERENCE\n" +
-                        "RULE   TEST = BACK_REFERENCE;\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "RULE BACK_REFERENCE = \"abc\";\n" +
+                "IDENTIFIER BACK_REFERENCE\n" +
+                "RULE   TEST = BACK_REFERENCE;\n",
+            b.toString()
         );
     }
 
@@ -826,39 +826,39 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = FORWARD_REFERENCE;\n" +
-                        "FORWARD_REFERENCE = \"abc\";  \n",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = FORWARD_REFERENCE;\n" +
+                "FORWARD_REFERENCE = \"abc\";  \n",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
-                                                                final Parser<FakeParserContext> parser) {
-                        b.append("IDENTIFIER " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE " + token.toString().replace("\n", "") + "\n");
-                        return parser;
-                    }
+                @Override
+                public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
+                                                            final Parser<FakeParserContext> parser) {
+                    b.append("IDENTIFIER " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE " + token.toString().replace("\n", "") + "\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "RULE FORWARD_REFERENCE = \"abc\";\n" +
-                        "IDENTIFIER FORWARD_REFERENCE\n" +
-                        "RULE TEST = FORWARD_REFERENCE;\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "RULE FORWARD_REFERENCE = \"abc\";\n" +
+                "IDENTIFIER FORWARD_REFERENCE\n" +
+                "RULE TEST = FORWARD_REFERENCE;\n",
+            b.toString()
         );
     }
 
@@ -868,45 +868,45 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = \"abc\", TEST;",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = \"abc\", TEST;",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> concatenation(final ConcatenationEbnfParserToken token,
-                                                                   final Parser<FakeParserContext> parser) {
-                        b.append("CONCAT " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
-                                                                final Parser<FakeParserContext> parser) {
-                        b.append("IDENTIFIER " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE " + token.toString().replace("\n", "") + "\n");
-                        return parser;
-                    }
+                @Override
+                public Parser<FakeParserContext> concatenation(final ConcatenationEbnfParserToken token,
+                                                               final Parser<FakeParserContext> parser) {
+                    b.append("CONCAT " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
+                                                            final Parser<FakeParserContext> parser) {
+                    b.append("IDENTIFIER " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE " + token.toString().replace("\n", "") + "\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "CONCAT \"abc\", TEST\n" +
-                        "RULE TEST = \"abc\", TEST;\n" +
-                        "IDENTIFIER TEST\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "CONCAT \"abc\", TEST\n" +
+                "RULE TEST = \"abc\", TEST;\n" +
+                "IDENTIFIER TEST\n",
+            b.toString()
         );
     }
 
@@ -914,13 +914,13 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformIdentifierDuplicateRuleGrammarFails() {
         final EbnfParserCombinatorException thrown = assertThrows(
-                EbnfParserCombinatorException.class,
-                () -> this.parseGrammarAndGetParser("DUPLICATED=   \"duplicate\";")
+            EbnfParserCombinatorException.class,
+            () -> this.parseGrammarAndGetParser("DUPLICATED=   \"duplicate\";")
         );
 
         this.checkEquals(
-                "Rule \"DUPLICATED\" duplicated in provided parsers",
-                thrown.getMessage()
+            "Rule \"DUPLICATED\" duplicated in provided parsers",
+            thrown.getMessage()
         );
     }
 
@@ -929,16 +929,16 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformIdentifierDuplicateRulePredefinedFails() {
         final EbnfParserCombinatorException thrown = assertThrows(
-                EbnfParserCombinatorException.class,
-                () -> this.parseGrammarAndGetParser(
-                        "RULE1=   \"rule-1\";\n" +
-                                "RULE1=   \"2nd-rule-1\";\n"
-                )
+            EbnfParserCombinatorException.class,
+            () -> this.parseGrammarAndGetParser(
+                "RULE1=   \"rule-1\";\n" +
+                    "RULE1=   \"2nd-rule-1\";\n"
+            )
         );
 
         this.checkEquals(
-                "Rule \"RULE1\" duplicated in grammar",
-                thrown.getMessage()
+            "Rule \"RULE1\" duplicated in grammar",
+            thrown.getMessage()
         );
     }
 
@@ -949,9 +949,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String text = "abc123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=FORWARD_REFERENCE;\n" +
-                        "FORWARD_REFERENCE=\"abc123\";", // grammar
-                text
+            "TEST=FORWARD_REFERENCE;\n" +
+                "FORWARD_REFERENCE=\"abc123\";", // grammar
+            text
         );
     }
 
@@ -962,9 +962,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String text = "abc123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "FORWARD_REFERENCE=\"abc123\";\n" +
-                        "TEST=FORWARD_REFERENCE;", // grammar
-                text
+            "FORWARD_REFERENCE=\"abc123\";\n" +
+                "TEST=FORWARD_REFERENCE;", // grammar
+            text
         );
     }
 
@@ -976,10 +976,10 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String text = "abc123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=FORWARD_REFERENCE;\n" +
-                        "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
-                        "FORWARD_REFERENCE2=\"abc123\";", // grammar
-                text
+            "TEST=FORWARD_REFERENCE;\n" +
+                "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
+                "FORWARD_REFERENCE2=\"abc123\";", // grammar
+            text
         );
     }
 
@@ -992,11 +992,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String text = "abc123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=FORWARD_REFERENCE;\n" +
-                        "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
-                        "FORWARD_REFERENCE2=FORWARD_REFERENCE3;\n" +
-                        "FORWARD_REFERENCE3=\"abc123\";",
-                text
+            "TEST=FORWARD_REFERENCE;\n" +
+                "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
+                "FORWARD_REFERENCE2=FORWARD_REFERENCE3;\n" +
+                "FORWARD_REFERENCE3=\"abc123\";",
+            text
         );
     }
 
@@ -1009,14 +1009,14 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String text = "abc";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=[FORWARD_REFERENCE], \"abc\";\n" +
-                        "FORWARD_REFERENCE=\"def\", FORWARD_REFERENCE;",
-                text,
-                sequence(
-                        string(text)
-                ),
-                text,
-                ""
+            "TEST=[FORWARD_REFERENCE], \"abc\";\n" +
+                "FORWARD_REFERENCE=\"def\", FORWARD_REFERENCE;",
+            text,
+            sequence(
+                string(text)
+            ),
+            text,
+            ""
         );
     }
 
@@ -1029,13 +1029,13 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=FORWARD_REFERENCE;\n" +
-                        "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
-                        "FORWARD_REFERENCE2=ONLY_LETTERS;",
-                text + after,
-                string(text),
-                text,
-                after
+            "TEST=FORWARD_REFERENCE;\n" +
+                "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
+                "FORWARD_REFERENCE2=ONLY_LETTERS;",
+            text + after,
+            string(text),
+            text,
+            after
         );
     }
 
@@ -1048,16 +1048,16 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "...";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=FORWARD_REFERENCE;\n" +
-                        "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
-                        "FORWARD_REFERENCE2=ONLY_LETTERS, \"123\";",
-                text + after,
-                sequence(
-                        string("abc"),
-                        number("123")
-                ),
-                text,
-                after
+            "TEST=FORWARD_REFERENCE;\n" +
+                "FORWARD_REFERENCE=FORWARD_REFERENCE2;\n" +
+                "FORWARD_REFERENCE2=ONLY_LETTERS, \"123\";",
+            text + after,
+            sequence(
+                string("abc"),
+                number("123")
+            ),
+            text,
+            after
         );
     }
 
@@ -1069,37 +1069,37 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = [\"abc\"];",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = [\"abc\"];",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> optional(final OptionalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("OPTIONAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                @Override
+                public Parser<FakeParserContext> optional(final OptionalEbnfParserToken token,
                                                           final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                    b.append("OPTIONAL " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "OPTIONAL [\"abc\"]\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "OPTIONAL [\"abc\"]\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -1107,8 +1107,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformOptionalTerminal() {
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=[\"optional-text-abc\"];",
-                "optional-text-abc"
+            "TEST=[\"optional-text-abc\"];",
+            "optional-text-abc"
         );
     }
 
@@ -1118,8 +1118,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser("TEST=[\"optional-text-abc\"];");
 
         this.parseFailAndCheck(
-                parser,
-                "different"
+            parser,
+            "different"
         );
     }
 
@@ -1128,8 +1128,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final Parser<FakeParserContext> parser = this.parseGrammarAndGetParser("TEST=[\"optional-text-abc\"];");
 
         this.parseFailAndCheck(
-                parser,
-                "different"
+            parser,
+            "different"
         );
     }
 
@@ -1138,9 +1138,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformOptionalIdentifier() {
         this.parseGrammarAndGetParserAndParseCheck(
-                "ABC=\"abc\";\n" +
-                        "TEST=[ABC];",
-                "abc"
+            "ABC=\"abc\";\n" +
+                "TEST=[ABC];",
+            "abc"
         );
     }
 
@@ -1149,9 +1149,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformOptionalIdentifier2() {
         this.parseGrammarGetParsersThenParseFail(
-                "ABC=\"abc\";\n" +
-                        "TEST=[ABC];",
-                "different"
+            "ABC=\"abc\";\n" +
+                "TEST=[ABC];",
+            "different"
         );
     }
 
@@ -1159,8 +1159,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformOptionalOptionalTerminal() {
         this.parseGrammarAndGetParserAndParseCheck(
-                "TEST=[[\"optional-text-abc\"]];",
-                "optional-text-abc"
+            "TEST=[[\"optional-text-abc\"]];",
+            "optional-text-abc"
         );
     }
 
@@ -1172,39 +1172,39 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST = \"a\"..\"b\";",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST = \"a\"..\"b\";",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> range(final RangeEbnfParserToken token,
-                                                           final String beginText,
-                                                           final String endText) {
-                        b.append("RANGE " + token + " " + beginText + " " + endText + "\n");
-                        return Parsers.fake();
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                          final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                @Override
+                public Parser<FakeParserContext> range(final RangeEbnfParserToken token,
+                                                       final String beginText,
+                                                       final String endText) {
+                    b.append("RANGE " + token + " " + beginText + " " + endText + "\n");
+                    return Parsers.fake();
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"a\"\n" +
-                        "TERMINAL \"b\"\n" +
-                        "RANGE \"a\"..\"b\" a b\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"a\"\n" +
+                "TERMINAL \"b\"\n" +
+                "RANGE \"a\"..\"b\" a b\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -1220,9 +1220,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformRangeIdentifierTerminal() {
         this.parseRangeAndCheck(
-                "FROM=\"a\";\n" +
-                        "\n" +
-                        "TEST=FROM..\"z\";"
+            "FROM=\"a\";\n" +
+                "\n" +
+                "TEST=FROM..\"z\";"
         );
     }
 
@@ -1232,9 +1232,9 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformRangeTerminalIdentifier() {
         this.parseRangeAndCheck(
-                "TO=\"z\";\n" +
-                        "\n" +
-                        "TEST=\"a\"..TO;"
+            "TO=\"z\";\n" +
+                "\n" +
+                "TEST=\"a\"..TO;"
         );
     }
 
@@ -1245,10 +1245,10 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformRangeIdentifierIdentifier() {
         this.parseRangeAndCheck(
-                "FROM    =   \"a\";\n" +
-                        "TO      =   \"z\";\n" +
-                        "\n" +
-                        "TEST    =   FROM..TO;"
+            "FROM    =   \"a\";\n" +
+                "TO      =   \"z\";\n" +
+                "\n" +
+                "TEST    =   FROM..TO;"
         );
     }
     // FROM="a";
@@ -1262,13 +1262,13 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testTransformRangeIdentifierIdentifier2() {
         this.parseRangeAndCheck(
-                "FROM=\"a\";\n" +
-                        "TO=\"z\";\n" +
-                        "\n" +
-                        "TEST=FROM2..TO2;\n" +
-                        "\n" +
-                        "FROM2 = FROM;\n" +
-                        "TO2 = TO;"
+            "FROM=\"a\";\n" +
+                "TO=\"z\";\n" +
+                "\n" +
+                "TEST=FROM2..TO2;\n" +
+                "\n" +
+                "FROM2 = FROM;\n" +
+                "TO2 = TO;"
         );
     }
 
@@ -1279,16 +1279,16 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String after = "123";
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                text + after,
-                this.string(text),
-                text,
-                after
+            parser,
+            text + after,
+            this.string(text),
+            text,
+            after
         );
 
         this.parseFailAndCheck(
-                parser,
-                "Q"
+            parser,
+            "Q"
         );
     }
 
@@ -1300,11 +1300,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     public void testTransformRangeInvalidBoundFails() {
         // from is a Range, terminal or identifier to terminal required
         this.parseGrammarAndGetParserThrows(
-                "FROM=\"a\"..\"z\";\n" +
-                        "TO=\"9\";\n" +
-                        "\n" +
-                        "TEST=FROM..TO;", // grammar
-                new EbnfParserCombinatorException("Invalid range begin, expected identifier or terminal but got Identifier=FROM")
+            "FROM=\"a\"..\"z\";\n" +
+                "TO=\"9\";\n" +
+                "\n" +
+                "TEST=FROM..TO;", // grammar
+            new EbnfParserCombinatorException("Invalid range begin, expected identifier or terminal but got Identifier=FROM")
         );
     }
 
@@ -1316,11 +1316,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     public void testTransformRangeInvalidBoundFails2() {
         // from is a repeated, terminal or identifier to terminal required
         this.parseGrammarAndGetParserThrows(
-                "FROM={\"a\"};\n" +
-                        "TO=\"z\";\n" +
-                        "\n" +
-                        "TEST=FROM..TO;", // grammar
-                new EbnfParserCombinatorException("Invalid range begin, expected identifier or terminal but got Identifier=FROM")
+            "FROM={\"a\"};\n" +
+                "TO=\"z\";\n" +
+                "\n" +
+                "TEST=FROM..TO;", // grammar
+            new EbnfParserCombinatorException("Invalid range begin, expected identifier or terminal but got Identifier=FROM")
         );
     }
 
@@ -1331,11 +1331,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     public void testTransformRangeInvalidBoundFails3() {
         // to is a Optional, terminal or identifier to terminal required
         this.parseGrammarAndGetParserThrows(
-                "FROM=\"a\";\n" +
-                        "TO=[\"z\"];\n" +
-                        "\n" +
-                        "TEST=FROM..TO;", // grammar
-                new EbnfParserCombinatorException("Invalid range end, expected identifier or terminal but got Identifier=TO")
+            "FROM=\"a\";\n" +
+                "TO=[\"z\"];\n" +
+                "\n" +
+                "TEST=FROM..TO;", // grammar
+            new EbnfParserCombinatorException("Invalid range end, expected identifier or terminal but got Identifier=TO")
         );
     }
 
@@ -1347,37 +1347,37 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final StringBuilder b = new StringBuilder();
 
         this.parseGrammarAndGetParser(
-                "TEST={\"abc\"};",
-                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+            "TEST={\"abc\"};",
+            new FakeEbnfParserCombinatorGrammarTransformer<>() {
 
-                    @Override
-                    public Parser<FakeParserContext> repeated(final RepeatedEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("REPEATED " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                              final Parser<FakeParserContext> parser) {
-                        b.append("TERMINAL " + token + "\n");
-                        return parser;
-                    }
-
-                    @Override
-                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                @Override
+                public Parser<FakeParserContext> repeated(final RepeatedEbnfParserToken token,
                                                           final Parser<FakeParserContext> parser) {
-                        b.append("RULE\n");
-                        return parser;
-                    }
+                    b.append("REPEATED " + token + "\n");
+                    return parser;
                 }
+
+                @Override
+                public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                    b.append("TERMINAL " + token + "\n");
+                    return parser;
+                }
+
+                @Override
+                public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                      final Parser<FakeParserContext> parser) {
+                    b.append("RULE\n");
+                    return parser;
+                }
+            }
         );
 
         this.checkEquals(
-                "TERMINAL \"abc\"\n" +
-                        "REPEATED {\"abc\"}\n" +
-                        "RULE\n",
-                b.toString()
+            "TERMINAL \"abc\"\n" +
+                "REPEATED {\"abc\"}\n" +
+                "RULE\n",
+            b.toString()
         );
     }
 
@@ -1391,17 +1391,17 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final String repeatedText = text + text;
 
         this.parseGrammarAndGetParserAndParseCheck(
-                parser,
-                repeatedText + after,
-                ParserTokens.repeated(
-                        Lists.of(
-                                this.string(text),
-                                this.string(text)
-                        ),
-                        repeatedText
+            parser,
+            repeatedText + after,
+            ParserTokens.repeated(
+                Lists.of(
+                    this.string(text),
+                    this.string(text)
                 ),
-                repeatedText,
-                after
+                repeatedText
+            ),
+            repeatedText,
+            after
         );
     }
 
@@ -1415,41 +1415,41 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     private void parseGrammarGetParsersThenParseFail(final String grammar,
                                                      final String text) {
         this.parseFailAndCheck(
-                this.parseGrammarAndGetParser(grammar),
-                text
+            this.parseGrammarAndGetParser(grammar),
+            text
         );
     }
 
     private void parseGrammarAndGetParserThrows(final String grammar,
                                                 final RuntimeException expected) {
         final RuntimeException thrown = assertThrows(
-                expected.getClass(),
-                () -> this.parseGrammarAndGetParser(grammar)
+            expected.getClass(),
+            () -> this.parseGrammarAndGetParser(grammar)
         );
 
         this.checkEquals(
-                expected.getMessage(),
-                thrown.getMessage(),
-                () -> "parseGrammar\n" + grammar
+            expected.getMessage(),
+            thrown.getMessage(),
+            () -> "parseGrammar\n" + grammar
         );
     }
 
     private void parseGrammarAndGetParserAndParseCheck(final String grammar,
                                                        final String text) {
         this.parseGrammarAndGetParserAndParseCheck(
-                this.parseGrammarAndGetParser(grammar),
-                text
+            this.parseGrammarAndGetParser(grammar),
+            text
         );
     }
 
     private void parseGrammarAndGetParserAndParseCheck(final Parser<FakeParserContext> parser,
                                                        final String text) {
         this.parseAndCheck(
-                parser,
-                text,
-                this.string(text),
-                text,
-                ""
+            parser,
+            text,
+            this.string(text),
+            text,
+            ""
         );
     }
 
@@ -1458,11 +1458,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
                                                        final ParserToken expected,
                                                        final String expectedText) {
         this.parseAndCheck(
-                parser,
-                text,
-                expected,
-                expectedText,
-                ""
+            parser,
+            text,
+            expected,
+            expectedText,
+            ""
         );
     }
 
@@ -1472,11 +1472,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
                                                        final String expectedText,
                                                        final String textAfter) {
         this.parseAndCheck(
-                this.parseGrammarAndGetParser(grammar),
-                text,
-                expected,
-                expectedText,
-                textAfter
+            this.parseGrammarAndGetParser(grammar),
+            text,
+            expected,
+            expectedText,
+            textAfter
         );
     }
 
@@ -1486,11 +1486,11 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
                                                        final String expectedText,
                                                        final String textAfter) {
         this.parseAndCheck(
-                parser,
-                text,
-                expected,
-                expectedText,
-                textAfter
+            parser,
+            text,
+            expected,
+            expectedText,
+            textAfter
         );
     }
 
@@ -1499,8 +1499,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
      */
     private Parser<FakeParserContext> parseGrammarAndGetParser(final String grammar) {
         return this.parseGrammarAndGetParser(
-                grammar,
-                this.transformer()
+            grammar,
+            this.transformer()
         );
     }
 
@@ -1509,18 +1509,18 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
         final GrammarEbnfParserToken grammarToken = this.parseGrammar(grammar);
 
         final Function<EbnfIdentifierName, Parser<FakeParserContext>> nameToParser = this.parseGrammarAndGetParsers(
-                grammarToken,
-                transformer
+            grammarToken,
+            transformer
         );
         final Parser<FakeParserContext> test = nameToParser.apply(TEST);
         failIfOptionalParser(
-                test,
-                () -> "OptionalParser returned by named parser lookup " + test
+            test,
+            () -> "OptionalParser returned by named parser lookup " + test
         );
         this.checkNotEquals(
-                null,
-                test,
-                () -> "Parser " + TEST + " not found in grammar\n" + grammar
+            null,
+            test,
+            () -> "Parser " + TEST + " not found in grammar\n" + grammar
         );
         return test;
     }
@@ -1529,18 +1529,18 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
 
     private GrammarEbnfParserToken parseGrammar(final String grammar) {
         return EbnfParserToken.grammarParser()
-                .orFailIfCursorNotEmpty(ParserReporters.basic())
-                .parse(
-                        TextCursors.charSequence(grammar),
-                        EbnfParserContexts.basic()
-                ).get()
-                .cast(GrammarEbnfParserToken.class);
+            .orFailIfCursorNotEmpty(ParserReporters.basic())
+            .parse(
+                TextCursors.charSequence(grammar),
+                EbnfParserContexts.basic()
+            ).get()
+            .cast(GrammarEbnfParserToken.class);
     }
 
     private Function<EbnfIdentifierName, Parser<FakeParserContext>> parseGrammarAndGetParsers(final GrammarEbnfParserToken grammar) {
         return this.parseGrammarAndGetParsers(
-                grammar,
-                this.transformer()
+            grammar,
+            this.transformer()
         );
     }
 
@@ -1548,24 +1548,24 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
                                                                                               final EbnfParserCombinatorGrammarTransformer<FakeParserContext> transformer) {
         final Map<EbnfIdentifierName, Parser<FakeParserContext>> defaults = Maps.hash();
         defaults.put(
-                EbnfIdentifierName.with("ONLY_LETTERS"),
-                Parsers.charPredicateString(
-                        CharPredicates.letter(),
-                        1,
-                        Integer.MAX_VALUE
-                ).cast()
+            EbnfIdentifierName.with("ONLY_LETTERS"),
+            Parsers.charPredicateString(
+                CharPredicates.letter(),
+                1,
+                Integer.MAX_VALUE
+            ).cast()
         );
         defaults.put(
-                EbnfIdentifierName.with("DUPLICATED"),
-                Parsers.fake()
+            EbnfIdentifierName.with("DUPLICATED"),
+            Parsers.fake()
         );
 
         return grammar.combinatorForFile(
-                (n) -> Optional.ofNullable(
-                        defaults.get(n)
-                ),
-                transformer,
-                FILENAME
+            (n) -> Optional.ofNullable(
+                defaults.get(n)
+            ),
+            transformer,
+            FILENAME
         );
     }
 
@@ -1575,8 +1575,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> alternatives(final AlternativeEbnfParserToken token,
                                                           final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.alternatives got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.alternatives got " + parser
                 );
                 return parser;
             }
@@ -1585,8 +1585,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> concatenation(final ConcatenationEbnfParserToken token,
                                                            final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.concatenation got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.concatenation got " + parser
                 );
                 return parser.transform((sequenceParserToken, fakeParserContext) -> sequenceParserToken);
             }
@@ -1595,8 +1595,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> exception(final ExceptionEbnfParserToken token,
                                                        final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.exception got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.exception got " + parser
                 );
                 return parser;
             }
@@ -1605,8 +1605,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> group(final GroupEbnfParserToken token,
                                                    final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.group got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.group got " + parser
                 );
                 return parser;
             }
@@ -1615,8 +1615,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
                                                         final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.identifier got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.identifier got " + parser
                 );
                 return parser;
             }
@@ -1625,8 +1625,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> optional(final OptionalEbnfParserToken token,
                                                       final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.optional got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.optional got " + parser
                 );
                 return parser;
             }
@@ -1639,22 +1639,22 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
                 checkEquals("z", endText, "endText");
 
                 return Parsers.<FakeParserContext>charPredicateString(
-                                CharPredicates.range(
-                                        'a',
-                                        'z'
-                                ),
-                                1,
-                                1
-                        ).setToString(token.toString())
-                        .cast();
+                        CharPredicates.range(
+                            'a',
+                            'z'
+                        ),
+                        1,
+                        1
+                    ).setToString(token.toString())
+                    .cast();
             }
 
             @Override
             public Parser<FakeParserContext> repeated(final RepeatedEbnfParserToken token,
                                                       final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.repeated got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.repeated got " + parser
                 );
                 return parser;
             }
@@ -1663,8 +1663,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
                                                   final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.rule got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.rule got " + parser
                 );
                 return parser;
             }
@@ -1673,8 +1673,8 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
             public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
                                                       final Parser<FakeParserContext> parser) {
                 failIfOptionalParser(
-                        parser,
-                        () -> "EbnfParserCombinatorGrammarTransformer.terminal got " + parser
+                    parser,
+                    () -> "EbnfParserCombinatorGrammarTransformer.terminal got " + parser
                 );
 
                 return parser.transform((stringParserToken, contextIgnored) -> {
@@ -1706,14 +1706,14 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
 
     private SequenceParserToken sequence(final ParserToken... tokens) {
         final List<ParserToken> list = Lists.of(
-                tokens
+            tokens
         );
 
         return ParserTokens.sequence(
-                list,
-                ParserToken.text(
-                        list
-                )
+            list,
+            ParserToken.text(
+                list
+            )
         );
     }
 
@@ -1727,71 +1727,71 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testCombinatorForFileWhenParserMissingFails() {
         final EbnfParserCombinatorException thrown = assertThrows(
-                EbnfParserCombinatorException.class,
-                () -> EbnfParserToken.parseFile(
-                        "Hello=\"123\";",
-                        FILENAME
-                ).<FakeParserContext>combinatorForFile(
-                        (n) -> Optional.empty(),
-                        new FakeEbnfParserCombinatorGrammarTransformer<>() {
-                            @Override
-                            public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
-                                                                        final Parser<FakeParserContext> parser) {
-                                return parser;
-                            }
+            EbnfParserCombinatorException.class,
+            () -> EbnfParserToken.parseFile(
+                "Hello=\"123\";",
+                FILENAME
+            ).<FakeParserContext>combinatorForFile(
+                (n) -> Optional.empty(),
+                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+                    @Override
+                    public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
+                                                                final Parser<FakeParserContext> parser) {
+                        return parser;
+                    }
 
-                            @Override
-                            public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                                  final Parser<FakeParserContext> parser) {
-                                return parser;
-                            }
+                    @Override
+                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                        return parser;
+                    }
 
-                            @Override
-                            public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                                      final Parser<FakeParserContext> parser) {
-                                return parser;
-                            }
-                        },
-                        FILENAME
-                ).apply(EbnfIdentifierName.with("Missing123"))
+                    @Override
+                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                              final Parser<FakeParserContext> parser) {
+                        return parser;
+                    }
+                },
+                FILENAME
+            ).apply(EbnfIdentifierName.with("Missing123"))
         );
 
         this.checkEquals(
-                "Missing parser \"Missing123\" in \"File123.txt\"",
-                thrown.getMessage()
+            "Missing parser \"Missing123\" in \"File123.txt\"",
+            thrown.getMessage()
         );
     }
 
     @Test
     public void testCombinatorForFile() {
         this.checkNotEquals(
-                null,
-                EbnfParserToken.parseFile(
-                        "Hello=\"123\";",
-                        FILENAME
-                ).<FakeParserContext>combinatorForFile(
-                        (n) -> Optional.empty(),
-                        new FakeEbnfParserCombinatorGrammarTransformer<>() {
-                            @Override
-                            public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
-                                                                        final Parser<FakeParserContext> parser) {
-                                return parser;
-                            }
+            null,
+            EbnfParserToken.parseFile(
+                "Hello=\"123\";",
+                FILENAME
+            ).<FakeParserContext>combinatorForFile(
+                (n) -> Optional.empty(),
+                new FakeEbnfParserCombinatorGrammarTransformer<>() {
+                    @Override
+                    public Parser<FakeParserContext> identifier(final IdentifierEbnfParserToken token,
+                                                                final Parser<FakeParserContext> parser) {
+                        return parser;
+                    }
 
-                            @Override
-                            public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
-                                                                  final Parser<FakeParserContext> parser) {
-                                return parser;
-                            }
+                    @Override
+                    public Parser<FakeParserContext> rule(final RuleEbnfParserToken token,
+                                                          final Parser<FakeParserContext> parser) {
+                        return parser;
+                    }
 
-                            @Override
-                            public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
-                                                                      final Parser<FakeParserContext> parser) {
-                                return parser;
-                            }
-                        },
-                        FILENAME
-                ).apply(EbnfIdentifierName.with("Hello"))
+                    @Override
+                    public Parser<FakeParserContext> terminal(final TerminalEbnfParserToken token,
+                                                              final Parser<FakeParserContext> parser) {
+                        return parser;
+                    }
+                },
+                FILENAME
+            ).apply(EbnfIdentifierName.with("Hello"))
         );
     }
 
@@ -1800,18 +1800,18 @@ public final class EbnfParserCombinatorsTest implements ParserTesting2<Parser<Fa
     @Test
     public void testParserToString() {
         this.checkEquals(
-                "\"text\"",
-                this.parseGrammarAndGetParser("TEST=\"text\";")
-                        .toString()
+            "\"text\"",
+            this.parseGrammarAndGetParser("TEST=\"text\";")
+                .toString()
         );
     }
 
     @Test
     public void testParserToString2() {
         this.checkEquals(
-                "\"concat-terminal-1\", \"concat-terminal-2\", [\"optional-concat-3\"]",
-                this.parseGrammarAndGetParser("TEST=\"concat-terminal-1\", \"concat-terminal-2\", [\"optional-concat-3\"];")
-                        .toString()
+            "\"concat-terminal-1\", \"concat-terminal-2\", [\"optional-concat-3\"]",
+            this.parseGrammarAndGetParser("TEST=\"concat-terminal-1\", \"concat-terminal-2\", [\"optional-concat-3\"];")
+                .toString()
         );
     }
 

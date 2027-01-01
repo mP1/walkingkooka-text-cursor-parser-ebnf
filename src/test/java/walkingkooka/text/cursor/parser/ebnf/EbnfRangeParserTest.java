@@ -31,37 +31,37 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
     @Test
     public void testParseBeginBetweenFails() {
         this.parseThrowsEndOfText(
-                TERMINAL1_TEXT + BETWEEN
+            TERMINAL1_TEXT + BETWEEN
         );
     }
 
     @Test
     public void testParseBetweenOnlyFails() {
         this.parseThrowsInvalidCharacterException(
-                BETWEEN,
-                '.',
-                1,
-                1
+            BETWEEN,
+            '.',
+            1,
+            1
         );
     }
 
     @Test
     public void testParseDoubleBetweenFails() {
         this.parseThrowsInvalidCharacterException(
-                TERMINAL1_TEXT + BETWEEN + BETWEEN,
-                BETWEEN.charAt(0),
-                16,
-                1
+            TERMINAL1_TEXT + BETWEEN + BETWEEN,
+            BETWEEN.charAt(0),
+            16,
+            1
         );
     }
 
     @Test
     public void testParseDoubleBetweenFails2() {
         this.parseThrowsInvalidCharacterException(
-                TERMINAL1_TEXT + BETWEEN + BETWEEN + TERMINAL2_TEXT,
-                BETWEEN.charAt(0),
-                16,
-                1
+            TERMINAL1_TEXT + BETWEEN + BETWEEN + TERMINAL2_TEXT,
+            BETWEEN.charAt(0),
+            16,
+            1
         );
     }
 
@@ -70,9 +70,9 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
         final String text = TERMINAL1_TEXT + WHITESPACE1 + BETWEEN + TERMINAL2_TEXT;
 
         this.parseAndCheck(
-                text,
-                range(text, terminal1(), whitespace1(), between(), terminal2()),
-                text
+            text,
+            range(text, terminal1(), whitespace1(), between(), terminal2()),
+            text
         );
     }
 
@@ -81,10 +81,11 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
         final String text = TERMINAL1_TEXT + COMMENT1 + BETWEEN + TERMINAL2_TEXT;
 
         this.parseAndCheck
-                (text,
+            (
+                text,
                 range(text, terminal1(), comment1(), between(), terminal2()),
                 text
-                );
+            );
     }
 
     @Test
@@ -92,9 +93,9 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
         final String text = TERMINAL1_TEXT + BETWEEN + WHITESPACE1 + TERMINAL2_TEXT;
 
         this.parseAndCheck(
-                text,
-                range(text, terminal1(), between(), whitespace1(), terminal2()),
-                text
+            text,
+            range(text, terminal1(), between(), whitespace1(), terminal2()),
+            text
         );
     }
 
@@ -103,9 +104,9 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
         final String text = TERMINAL1_TEXT + BETWEEN + COMMENT1 + TERMINAL2_TEXT;
 
         this.parseAndCheck(
-                text,
-                range(text, terminal1(), between(), comment1(), terminal2()),
-                text
+            text,
+            range(text, terminal1(), between(), comment1(), terminal2()),
+            text
         );
     }
 
@@ -116,10 +117,10 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
         final String text = TERMINAL1_TEXT + BETWEEN + TERMINAL2_TEXT;
 
         this.parseAndCheck(
-                text + WHITESPACE1,
-                range(text, terminal1(), between(), terminal2()),
-                text,
-                WHITESPACE1
+            text + WHITESPACE1,
+            range(text, terminal1(), between(), terminal2()),
+            text,
+            WHITESPACE1
         );
     }
 
@@ -128,10 +129,10 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
         final String text = TERMINAL1_TEXT + BETWEEN + TERMINAL2_TEXT;
 
         this.parseAndCheck(
-                text + COMMENT1,
-                range(text, terminal1(), between(), terminal2()),
-                text,
-                COMMENT1
+            text + COMMENT1,
+            range(text, terminal1(), between(), terminal2()),
+            text,
+            COMMENT1
         );
     }
 
@@ -148,16 +149,16 @@ public final class EbnfRangeParserTest extends EbnfParserTestCase2<RangeEbnfPars
     @Override
     RangeEbnfParserToken token(final String text) {
         return token(text,
-                terminal1(),
-                between(),
-                terminal2());
+            terminal1(),
+            between(),
+            terminal2());
     }
 
     private RangeEbnfParserToken token(final String text,
                                        final ParserToken... tokens) {
         return RangeEbnfParserToken.with(
-                Lists.of(tokens),
-                text
+            Lists.of(tokens),
+            text
         );
     }
 }
