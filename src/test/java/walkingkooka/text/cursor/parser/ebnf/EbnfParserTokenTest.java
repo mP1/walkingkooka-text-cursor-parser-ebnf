@@ -20,8 +20,7 @@ package walkingkooka.text.cursor.parser.ebnf;
 import org.junit.jupiter.api.Test;
 import walkingkooka.InvalidCharacterException;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.cursor.parser.ebnf.combinator.EbnfParserCombinatorException;
 import walkingkooka.text.printer.TreePrintableTesting;
@@ -31,7 +30,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserToken>,
-        ClassTesting<EbnfParserToken>,
+    PublicClassTesting<EbnfParserToken>,
         TreePrintableTesting {
 
     // parse............................................................................................................
@@ -228,10 +227,5 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
     @Override
     public Class<EbnfParserToken> type() {
         return EbnfParserToken.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }
