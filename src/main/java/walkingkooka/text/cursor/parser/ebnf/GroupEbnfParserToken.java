@@ -33,8 +33,8 @@ public final class GroupEbnfParserToken extends ParentEbnfParserToken {
     private GroupEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
         ParserToken.filterWithoutNoiseAndCheckCount(
-                tokens,
-                1
+            tokens,
+            1
         );
     }
 
@@ -43,9 +43,9 @@ public final class GroupEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public GroupEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                GroupEbnfParserToken::new
+            this,
+            children,
+            GroupEbnfParserToken::new
         );
     }
 

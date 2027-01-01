@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Locale;
 
 final class BasicEbnfParserContext implements EbnfParserContext,
-        DecimalNumberContextDelegator {
+    DecimalNumberContextDelegator {
 
     static BasicEbnfParserContext instance() {
         return INSTANCE;
@@ -53,8 +53,8 @@ final class BasicEbnfParserContext implements EbnfParserContext,
     public InvalidCharacterException invalidCharacterException(final Parser<?> parser,
                                                                final TextCursor cursor) {
         return InvalidCharacterExceptionFactory.COLUMN_AND_LINE_EXPECTED.apply(
-                parser,
-                cursor
+            parser,
+            cursor
         );
     }
 
@@ -123,16 +123,16 @@ final class BasicEbnfParserContext implements EbnfParserContext,
     }
 
     private final static DecimalNumberContext DECIMAL_NUMBER_CONTEXT = DecimalNumberContexts.american(
-            MathContext.DECIMAL32
+        MathContext.DECIMAL32
     );
 
     @Override
     public String toString() {
         return ToStringBuilder.empty()
-                .label("decimalSeparator").value(this.decimalSeparator())
-                .label("exponentSymbol").value(this.exponentSymbol())
-                .label("negativeSign").value(this.negativeSign())
-                .label("positiveSign").value(this.positiveSign())
-                .build();
+            .label("decimalSeparator").value(this.decimalSeparator())
+            .label("exponentSymbol").value(this.exponentSymbol())
+            .label("negativeSign").value(this.negativeSign())
+            .label("positiveSign").value(this.positiveSign())
+            .build();
     }
 }

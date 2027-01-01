@@ -37,39 +37,39 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken identifier1 = this.identifier1();
 
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        EbnfParserToken.optional(
-                                Lists.of(identifier1),
-                                "{" + identifier1 + "}"),
-                        between(),
-                        terminal2()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                EbnfParserToken.optional(
+                    Lists.of(identifier1),
+                    "{" + identifier1 + "}"),
+                between(),
+                terminal2()
+            )
         );
     }
 
     @Test
     public void testWithMissingRangeBetweenFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        identifier1(), terminal2(), terminal2()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                identifier1(), terminal2(), terminal2()
+            )
         );
     }
 
     @Test
     public void testWithMissingEndTokenFails2() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken(
-                        this.text(),
-                        terminal1(),
-                        between(),
-                        comment1()
-                )
+            IllegalArgumentException.class,
+            () -> this.createToken(
+                this.text(),
+                terminal1(),
+                between(),
+                comment1()
+            )
         );
     }
 
@@ -78,8 +78,8 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken terminal1 = this.terminal1();
         final EbnfParserToken terminal2 = this.terminal2();
         final RangeEbnfParserToken token = this.createToken(
-                TERMINAL_TEXT1 + BETWEEN + TERMINAL_TEXT2,
-                terminal1, between(), terminal2
+            TERMINAL_TEXT1 + BETWEEN + TERMINAL_TEXT2,
+            terminal1, between(), terminal2
         );
 
         this.check(token, terminal1, terminal2);
@@ -90,8 +90,8 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken identifier1 = this.identifier1();
         final EbnfParserToken identifier2 = this.identifier2();
         final RangeEbnfParserToken token = this.createToken(
-                TERMINAL_TEXT1 + BETWEEN + TERMINAL_TEXT2,
-                identifier1, between(), identifier2
+            TERMINAL_TEXT1 + BETWEEN + TERMINAL_TEXT2,
+            identifier1, between(), identifier2
         );
 
         this.check(token, identifier1, identifier2);
@@ -102,8 +102,8 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken terminal1 = this.terminal1();
         final EbnfParserToken terminal2 = this.terminal2();
         final RangeEbnfParserToken token = this.createToken(
-                TERMINAL_TEXT1 + WHITESPACE + BETWEEN + TERMINAL_TEXT2,
-                terminal1, whitespace("   "), between(), terminal2);
+            TERMINAL_TEXT1 + WHITESPACE + BETWEEN + TERMINAL_TEXT2,
+            terminal1, whitespace("   "), between(), terminal2);
 
         this.check(token, terminal1, terminal2);
     }
@@ -113,8 +113,8 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken terminal1 = this.terminal1();
         final EbnfParserToken terminal2 = this.terminal2();
         final RangeEbnfParserToken token = this.createToken(
-                TERMINAL_TEXT1 + COMMENT1 + BETWEEN + TERMINAL_TEXT2,
-                terminal1, comment1(), between(), terminal2
+            TERMINAL_TEXT1 + COMMENT1 + BETWEEN + TERMINAL_TEXT2,
+            terminal1, comment1(), between(), terminal2
         );
 
         this.check(token, terminal1, terminal2);
@@ -125,8 +125,8 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken terminal1 = this.terminal1();
         final EbnfParserToken terminal2 = this.terminal2();
         final RangeEbnfParserToken token = this.createToken(
-                TERMINAL_TEXT1 + BETWEEN + WHITESPACE + TERMINAL_TEXT2,
-                terminal1, between(), whitespace(), terminal2
+            TERMINAL_TEXT1 + BETWEEN + WHITESPACE + TERMINAL_TEXT2,
+            terminal1, between(), whitespace(), terminal2
         );
 
         this.check(token, terminal1, terminal2);
@@ -137,8 +137,8 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         final EbnfParserToken terminal1 = this.terminal1();
         final EbnfParserToken terminal2 = this.terminal2();
         final RangeEbnfParserToken token = this.createToken(
-                TERMINAL_TEXT1 + BETWEEN + COMMENT1 + TERMINAL_TEXT2,
-                terminal1, between(), comment1(), terminal2
+            TERMINAL_TEXT1 + BETWEEN + COMMENT1 + TERMINAL_TEXT2,
+            terminal1, between(), comment1(), terminal2
         );
 
         this.check(token, terminal1, terminal2);
@@ -217,18 +217,18 @@ public final class RangeEbnfParserTokenTest extends ParentEbnfParserTokenTestCas
         }.accept(range);
         this.checkEquals("135138421374213842642", b.toString());
         this.checkEquals(Lists.<Object>of(range, range, range,
-                        terminal1, terminal1, terminal1, terminal1, terminal1,
-                        between, between, between, between, between,
-                        terminal2, terminal2, terminal2, terminal2, terminal2,
-                        range, range, range),
-                visited,
-                "visited");
+                terminal1, terminal1, terminal1, terminal1, terminal1,
+                between, between, between, between, between,
+                terminal2, terminal2, terminal2, terminal2, terminal2,
+                range, range, range),
+            visited,
+            "visited");
     }
 
     @Override
     public RangeEbnfParserToken createDifferentToken() {
         return this.createToken("'different-1'..'different-2'",
-                terminal("different-1"), between(), terminal("different-2"));
+            terminal("different-1"), between(), terminal("different-2"));
     }
 
     @Override

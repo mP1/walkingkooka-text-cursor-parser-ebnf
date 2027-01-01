@@ -28,9 +28,9 @@ import java.util.function.Predicate;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class EbnfParserTokenTestCase<T extends EbnfParserToken> implements PublicClassTesting<T>,
-        IsMethodTesting<T>,
-        ParserTokenTesting<T>,
-        HasValueTesting {
+    IsMethodTesting<T>,
+    ParserTokenTesting<T>,
+    HasValueTesting {
 
     EbnfParserTokenTestCase() {
         super();
@@ -40,16 +40,16 @@ public abstract class EbnfParserTokenTestCase<T extends EbnfParserToken> impleme
     @Override
     public final void testPublicStaticFactoryMethod() {
         PublicStaticFactoryTesting.checkFactoryMethods(EbnfParserToken.class,
-                "",
-                EbnfParserToken.class.getSimpleName(),
-                this.type());
+            "",
+            EbnfParserToken.class.getSimpleName(),
+            this.type());
     }
 
     @Test
     public final void testWithEmptyTextFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> this.createToken("")
+            IllegalArgumentException.class,
+            () -> this.createToken("")
         );
     }
 
@@ -67,18 +67,18 @@ public abstract class EbnfParserTokenTestCase<T extends EbnfParserToken> impleme
     @Override
     public final Predicate<String> isMethodIgnoreMethodFilter() {
         return (m) -> m.equals("isLeaf") ||
-                m.equals("isNoise") ||
-                m.equals("isParent") ||
-                m.equals("isEmpty") ||
-                m.equals("isNotEmpty");
+            m.equals("isNoise") ||
+            m.equals("isParent") ||
+            m.equals("isEmpty") ||
+            m.equals("isNotEmpty");
     }
 
     @Override
     public final String toIsMethodName(final String typeName) {
         return this.toIsMethodNameWithPrefixSuffix(
-                typeName,
-                "",
-                EbnfParserToken.class.getSimpleName()
+            typeName,
+            "",
+            EbnfParserToken.class.getSimpleName()
         );
     }
 

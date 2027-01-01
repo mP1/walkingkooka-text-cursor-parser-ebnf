@@ -33,8 +33,8 @@ public final class RepeatedEbnfParserToken extends ParentEbnfParserToken {
     private RepeatedEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
         ParserToken.filterWithoutNoiseAndCheckCount(
-                tokens,
-                1
+            tokens,
+            1
         );
     }
 
@@ -43,9 +43,9 @@ public final class RepeatedEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public RepeatedEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                RepeatedEbnfParserToken::new
+            this,
+            children,
+            RepeatedEbnfParserToken::new
         );
     }
 

@@ -57,8 +57,8 @@ public abstract class ParentEbnfParserTokenTestCase<T extends ParentEbnfParserTo
         this.textAndCheck(token, text);
         this.valueAndCheck(token, tokens);
         this.valueAndCheck(
-                token,
-                tokens
+            token,
+            tokens
         );
     }
 
@@ -134,8 +134,8 @@ public abstract class ParentEbnfParserTokenTestCase<T extends ParentEbnfParserTo
     final void valueAndCheck(final ParentEbnfParserToken parent,
                              final ParserToken... values) {
         valueAndCheck(
-                parent,
-                Lists.of(values)
+            parent,
+            Lists.of(values)
         );
     }
 }

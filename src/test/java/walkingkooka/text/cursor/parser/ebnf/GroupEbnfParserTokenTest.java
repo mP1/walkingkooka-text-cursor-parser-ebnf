@@ -85,10 +85,10 @@ public class GroupEbnfParserTokenTest extends GroupOptionalRepeatParentEbnfParse
         }.accept(group);
         this.checkEquals("13513742642", b.toString());
         this.checkEquals(Lists.of(group, group, group,
-                        identifier1, identifier1, identifier1, identifier1, identifier1,
-                        group, group, group),
-                visited,
-                "visited");
+                identifier1, identifier1, identifier1, identifier1, identifier1,
+                group, group, group),
+            visited,
+            "visited");
     }
 
     @Override

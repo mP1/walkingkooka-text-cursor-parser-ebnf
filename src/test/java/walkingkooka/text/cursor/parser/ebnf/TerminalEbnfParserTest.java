@@ -27,7 +27,7 @@ import walkingkooka.text.cursor.parser.Parser;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEbnfParserToken>
-        implements ThrowableTesting {
+    implements ThrowableTesting {
 
     @Test
     public void testParseIncompleteFails() {
@@ -42,38 +42,38 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
     @Test
     public void testParseInvalidBackslashFails() {
         this.getMessageAndCheck(
-                assertThrows(
-                        InvalidCharacterException.class,
-                        () -> this.parseFailAndCheck("'\\x'")
-                ),
-                "Invalid \"Escape sequence\" character '\\'' at 3"
+            assertThrows(
+                InvalidCharacterException.class,
+                () -> this.parseFailAndCheck("'\\x'")
+            ),
+            "Invalid \"Escape sequence\" character '\\'' at 3"
         );
     }
 
     @Test
     public void testParseInvalidBackslashAtEndOfTextFails() {
         this.parseInvalidSequenceAndCheck(
-                TextCursors.charSequence("'\\x"),
-                "Invalid \"Escape sequence\" character 'x' at 2"
+            TextCursors.charSequence("'\\x"),
+            "Invalid \"Escape sequence\" character 'x' at 2"
         );
     }
 
     @Test
     public void testParseInvalidBackslashAtEndOfLineFails() {
         this.parseInvalidSequenceAndCheck(
-                TextCursors.charSequence("'\\x\nmore'"),
-                "Invalid \"Escape sequence\" character 'x' at 2"
+            TextCursors.charSequence("'\\x\nmore'"),
+            "Invalid \"Escape sequence\" character 'x' at 2"
         );
     }
 
     @Test
     public void testParseInvalidBackslashAtEndOfChunkFails() {
         final TextCursor cursor = TextCursors.chunking(
-                Lists.of("'\\x", "Y'").iterator()
+            Lists.of("'\\x", "Y'").iterator()
         );
         this.parseInvalidSequenceAndCheck(
-                cursor,
-                "Invalid \"Escape sequence\" character 'x' at 2"
+            cursor,
+            "Invalid \"Escape sequence\" character 'x' at 2"
         );
         this.checkEquals('Y', cursor.at());
     }
@@ -83,8 +83,8 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
         final String text = "hello";
 
         this.parseAndCheck2(
-                singleQuote(text),
-                text
+            singleQuote(text),
+            text
         );
     }
 
@@ -93,133 +93,133 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
         final String text = "hello";
 
         this.parseAndCheck2(
-                doubleQuote(text),
-                text
+            doubleQuote(text),
+            text
         );
     }
 
     @Test
     public void testParseBackslashNul() {
         this.parseAndCheck2(
-                singleQuote("hel\\0lo"),
-                "hel\0lo"
+            singleQuote("hel\\0lo"),
+            "hel\0lo"
         );
     }
 
     @Test
     public void testParseBackslashForm() {
         this.parseAndCheck2(
-                singleQuote("hel\\flo"),
-                "hel\flo"
+            singleQuote("hel\\flo"),
+            "hel\flo"
         );
     }
 
     @Test
     public void testParseBackslashTab() {
         this.parseAndCheck2(
-                singleQuote("hel\\tlo"),
-                "hel\tlo"
+            singleQuote("hel\\tlo"),
+            "hel\tlo"
         );
     }
 
     @Test
     public void testParseBackslashCr() {
         this.parseAndCheck2(
-                singleQuote("hel\\rlo"),
-                "hel\rlo"
+            singleQuote("hel\\rlo"),
+            "hel\rlo"
         );
     }
 
     @Test
     public void testParseBackslashNl() {
         this.parseAndCheck2(
-                singleQuote("hel\\nlo"),
-                "hel\nlo"
+            singleQuote("hel\\nlo"),
+            "hel\nlo"
         );
     }
 
     @Test
     public void testParseBackslashSingleQuote() {
         this.parseAndCheck2(
-                singleQuote("hel\\'lo"),
-                "hel'lo"
+            singleQuote("hel\\'lo"),
+            "hel'lo"
         );
     }
 
     @Test
     public void testParseBackslashDoubleQuote() {
         this.parseAndCheck2(
-                singleQuote("hel\\\"lo"),
-                "hel\"lo"
+            singleQuote("hel\\\"lo"),
+            "hel\"lo"
         );
     }
 
     @Test
     public void testParseInvalidUnicodeFails() {
         this.parseThrows(
-                "'\\u0XYZ1",
-                "Invalid \"Unicode sequence\" character 'Y' at 5"
+            "'\\u0XYZ1",
+            "Invalid \"Unicode sequence\" character 'Y' at 5"
         );
     }
 
     @Test
     public void testParseInvalidUnicodeAtEndOfTextFails() {
         this.parseInvalidSequenceAndCheck(
-                TextCursors.charSequence("\"\\u0X"),
-                "Invalid \"Unicode sequence\" character 'X' at 4"
+            TextCursors.charSequence("\"\\u0X"),
+            "Invalid \"Unicode sequence\" character 'X' at 4"
         );
     }
 
     @Test
     public void testParseInvalidUnicodeOnSecondLineFails() {
         this.parseInvalidSequenceAndCheck(
-                TextCursors.charSequence("\"a\n\\u0X\""),
-                "Invalid \"Unicode sequence\" character 'X' at 6"
+            TextCursors.charSequence("\"a\n\\u0X\""),
+            "Invalid \"Unicode sequence\" character 'X' at 6"
         );
     }
 
     private void parseInvalidSequenceAndCheck(final TextCursor cursor,
                                               final String message) {
         this.getMessageAndCheck(
-                assertThrows(
-                        InvalidCharacterException.class,
-                        () -> this.parseFailAndCheck(cursor)
-                ),
-                message
+            assertThrows(
+                InvalidCharacterException.class,
+                () -> this.parseFailAndCheck(cursor)
+            ),
+            message
         );
     }
 
     @Test
     public void testParseUnicode() {
         this.parseAndCheck2(
-                singleQuote("hel\\u1234lo"),
-                "hel\u1234lo"
+            singleQuote("hel\\u1234lo"),
+            "hel\u1234lo"
         );
     }
 
     @Test
     public void testParseUnicode2() {
         this.parseAndCheck2(
-                singleQuote("hel\\u12345lo"),
-                "hel\u12345lo"
+            singleQuote("hel\\u12345lo"),
+            "hel\u12345lo"
         );
     }
 
     @Test
     public void testParseUnicode3() {
         this.parseAndCheck2(
-                singleQuote("h\tel\\u12345lo"),
-                "h\tel\u12345lo",
-                "after"
+            singleQuote("h\tel\\u12345lo"),
+            "h\tel\u12345lo",
+            "after"
         );
     }
 
     private void parseAndCheck2(final String quoted,
                                 final String text) {
         this.parseAndCheck2(
-                quoted,
-                text,
-                ""
+            quoted,
+            text,
+            ""
         );
     }
 
@@ -227,10 +227,10 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
                                 final String text,
                                 final String after) {
         this.parseAndCheck(
-                quoted + after,
-                TerminalEbnfParserToken.with(text, quoted),
-                quoted,
-                after
+            quoted + after,
+            TerminalEbnfParserToken.with(text, quoted),
+            quoted,
+            after
         );
     }
 
@@ -256,7 +256,7 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
     TerminalEbnfParserToken token(final String text) {
         final String quotedText = this.text();
         return TerminalEbnfParserToken.with(
-                quotedText.substring(1, quotedText.length() - 1),
-                text);
+            quotedText.substring(1, quotedText.length() - 1),
+            text);
     }
 }

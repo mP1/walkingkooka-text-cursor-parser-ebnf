@@ -25,8 +25,8 @@ public final class WhitespaceEbnfParserToken extends LeafEbnfParserToken<String>
 
     static WhitespaceEbnfParserToken with(final String value, final String text) {
         return new WhitespaceEbnfParserToken(
-                checkValue(value),
-                CharSequences.failIfNullOrEmpty(text, "text")
+            checkValue(value),
+            CharSequences.failIfNullOrEmpty(text, "text")
         );
     }
 

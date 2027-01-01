@@ -30,23 +30,23 @@ public abstract class EbnfParserTestCase3<T extends EbnfParserToken> extends Ebn
         final T token = this.token(text);
 
         this.parseAndCheck(
-                text,
-                token,
-                text
+            text,
+            token,
+            text
         );
     }
 
     @Test
     public final void testParseWhitespaceBeforeFails() {
         this.parseFailAndCheck(
-                " " + this.text()
+            " " + this.text()
         );
     }
 
     @Test
     public final void testParseCommentBeforeFails() {
         this.parseFailAndCheck(
-                " " + this.text()
+            " " + this.text()
         );
     }
 }

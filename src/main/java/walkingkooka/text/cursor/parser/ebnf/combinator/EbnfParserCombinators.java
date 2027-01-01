@@ -53,12 +53,12 @@ public final class EbnfParserCombinators implements PublicStaticHelper {
         Objects.requireNonNull(transformer, "transformer");
 
         final EbnfParserCombinatorContext<C> context = EbnfParserCombinatorContext.with(
-                identifierToParser,
-                transformer
+            identifierToParser,
+            transformer
         );
 
         EbnfParserCombinatorsPrepareEbnfParserTokenVisitor.with(context)
-                .accept(grammar);
+            .accept(grammar);
 
         context.tryCreatingParsers(false); // ignoreCycles=false
         context.insertProxyParsersIfEbnfIdentifierParserToken();
@@ -82,12 +82,12 @@ public final class EbnfParserCombinators implements PublicStaticHelper {
         CharSequences.failIfNullOrEmpty(filename, "filename");
 
         final Function<EbnfIdentifierName, Optional<Parser<C>>> parsers = transform(
-                grammar,
-                identifierToParser,
-                transformer
+            grammar,
+            identifierToParser,
+            transformer
         );
         return (n) -> parsers.apply(n)
-                .orElseThrow(() -> new EbnfParserCombinatorException("Missing parser " + CharSequences.quoteAndEscape(n.value()) + " in " + CharSequences.quoteAndEscape(filename)));
+            .orElseThrow(() -> new EbnfParserCombinatorException("Missing parser " + CharSequences.quoteAndEscape(n.value()) + " in " + CharSequences.quoteAndEscape(filename)));
     }
 
     /**

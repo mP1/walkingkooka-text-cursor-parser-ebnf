@@ -27,8 +27,8 @@ import walkingkooka.reflect.JavaVisibility;
 import java.math.MathContext;
 
 public final class BasicEbnfParserContextTest implements ClassTesting2<BasicEbnfParserContext>,
-        EbnfParserContextTesting2<BasicEbnfParserContext>,
-        DecimalNumberContextDelegator {
+    EbnfParserContextTesting2<BasicEbnfParserContext>,
+    DecimalNumberContextDelegator {
 
     @Override
     public void testCurrencySymbol() {
@@ -44,8 +44,10 @@ public final class BasicEbnfParserContextTest implements ClassTesting2<BasicEbnf
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(this.createContext(),
-                "decimalSeparator='.' exponentSymbol=\"E\" negativeSign='-' positiveSign='+'");
+        this.toStringAndCheck(
+            this.createContext(),
+            "decimalSeparator='.' exponentSymbol=\"E\" negativeSign='-' positiveSign='+'"
+        );
     }
 
     @Override
@@ -58,7 +60,7 @@ public final class BasicEbnfParserContextTest implements ClassTesting2<BasicEbnf
     @Override
     public int decimalNumberDigitCount() {
         return this.decimalNumberContext()
-                .decimalNumberDigitCount();
+            .decimalNumberDigitCount();
     }
 
     @Override

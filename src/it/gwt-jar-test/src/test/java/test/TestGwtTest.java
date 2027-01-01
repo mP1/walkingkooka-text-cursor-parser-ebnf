@@ -17,8 +17,8 @@ public class TestGwtTest extends GWTTestCase {
 
     public void testAssertEquals() {
         assertEquals(
-                1,
-                1
+            1,
+            1
         );
     }
 
@@ -26,32 +26,32 @@ public class TestGwtTest extends GWTTestCase {
         final String grammar = "TEST1=\"abc\";";
 
         this.checkEquals(
-                EbnfParserToken.grammar(
-                        Lists.of(
-                                EbnfParserToken.rule(
-                                        Lists.<ParserToken>of( // type param required by gwtc
-                                                EbnfParserToken.identifier(
-                                                        EbnfIdentifierName.with("TEST1"),
-                                                        "TEST1"
-                                                ),
-                                                EbnfParserToken.symbol("=", "="),
-                                                EbnfParserToken.terminal("abc", "\"abc\""),
-                                                EbnfParserToken.symbol(";", ";")
-                                        ),
-                                        grammar
-                                )
+            EbnfParserToken.grammar(
+                Lists.of(
+                    EbnfParserToken.rule(
+                        Lists.<ParserToken>of( // type param required by gwtc
+                            EbnfParserToken.identifier(
+                                EbnfIdentifierName.with("TEST1"),
+                                "TEST1"
+                            ),
+                            EbnfParserToken.symbol("=", "="),
+                            EbnfParserToken.terminal("abc", "\"abc\""),
+                            EbnfParserToken.symbol(";", ";")
                         ),
                         grammar
+                    )
                 ),
-                EbnfParserToken.parse(grammar)
+                grammar
+            ),
+            EbnfParserToken.parse(grammar)
         );
     }
 
     private void checkEquals(final Object expected,
                              final Object actual) {
         assertEquals(
-                expected,
-                actual
+            expected,
+            actual
         );
     }
 }

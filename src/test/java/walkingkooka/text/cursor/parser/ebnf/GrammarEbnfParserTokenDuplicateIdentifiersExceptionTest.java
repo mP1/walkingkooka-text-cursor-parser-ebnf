@@ -30,8 +30,8 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class GrammarEbnfParserTokenDuplicateIdentifiersExceptionTest implements ClassTesting<GrammarEbnfParserTokenDuplicateIdentifiersException>,
-        ThrowableTesting,
-        ToStringTesting {
+    ThrowableTesting,
+    ToStringTesting {
 
     @SuppressWarnings("ThrowableNotThrown")
     @Test
@@ -51,8 +51,8 @@ public final class GrammarEbnfParserTokenDuplicateIdentifiersExceptionTest imple
         final Set<RuleEbnfParserToken> duplicates = this.duplicates();
         final GrammarEbnfParserTokenDuplicateIdentifiersException exception = new GrammarEbnfParserTokenDuplicateIdentifiersException(message, duplicates);
         this.getMessageAndCheck(
-                exception,
-                message
+            exception,
+            message
         );
         this.checkEquals(duplicates, exception.duplicates(), "duplicates");
     }
@@ -60,13 +60,13 @@ public final class GrammarEbnfParserTokenDuplicateIdentifiersExceptionTest imple
     @Test
     public void testToString() {
         this.toStringAndCheck(new GrammarEbnfParserTokenDuplicateIdentifiersException("abc 123", this.duplicates()),
-                "Unknown duplicates=[abc]");
+            "Unknown duplicates=[abc]");
     }
 
     private Set<RuleEbnfParserToken> duplicates() {
         return Sets.of(
-                RuleEbnfParserToken.with(Lists.of(EbnfParserToken.identifier(EbnfIdentifierName.with("abc"), "abc"), EbnfParserToken.terminal("def", "def")),
-                        "abc"));
+            RuleEbnfParserToken.with(Lists.of(EbnfParserToken.identifier(EbnfIdentifierName.with("abc"), "abc"), EbnfParserToken.terminal("def", "def")),
+                "abc"));
     }
 
     @Override

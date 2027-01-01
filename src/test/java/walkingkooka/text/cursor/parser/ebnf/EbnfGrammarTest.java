@@ -24,7 +24,7 @@ import java.lang.reflect.Method;
 import java.util.Set;
 
 public final class EbnfGrammarTest implements PublicStaticHelperTesting<EbnfGrammar>,
-        ConstantsTesting<EbnfGrammar> {
+    ConstantsTesting<EbnfGrammar> {
 
     // constants........................................................................................................
 

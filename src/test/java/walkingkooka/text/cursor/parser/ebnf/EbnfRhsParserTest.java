@@ -38,7 +38,8 @@ public final class EbnfRhsParserTest extends EbnfParserTestCase2<EbnfParserToken
     @Override
     EbnfParserToken token(final String text) {
         return IdentifierEbnfParserToken.with(
-                EbnfIdentifierName.with(this.text()),
-                text);
+            EbnfIdentifierName.with(this.text()),
+            text
+        );
     }
 }

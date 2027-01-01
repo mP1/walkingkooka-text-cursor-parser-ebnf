@@ -49,8 +49,8 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
                                                     final EbnfParserCombinatorsProxy<C> proxy,
                                                     final EbnfParserCombinatorContext<C> context) {
         final EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C> visitor = new EbnfParserCombinatorsTransformEbnfParserTokenVisitor<>(
-                proxy,
-                context
+            proxy,
+            context
         );
         visitor.accept(token);
     }
@@ -78,19 +78,19 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
         final EbnfParserToken assignment = token.assignment();
 
         this.tryCreateAndTransformParser(
-                token,
-                (final RuleEbnfParserToken rule) -> {
-                    Parser<C> parser = null;
+            token,
+            (final RuleEbnfParserToken rule) -> {
+                Parser<C> parser = null;
 
-                    final EbnfParserCombinatorsProxyGet<C> ruleGot = this.context.proxy(rule);
-                    if (null == ruleGot.proxy.parser) {
-                        final EbnfParserCombinatorsProxyGet<C> assignmentGot = this.context.proxy(assignment);
-                        parser = assignmentGot.proxy.parser;
-                    }
+                final EbnfParserCombinatorsProxyGet<C> ruleGot = this.context.proxy(rule);
+                if (null == ruleGot.proxy.parser) {
+                    final EbnfParserCombinatorsProxyGet<C> assignmentGot = this.context.proxy(assignment);
+                    parser = assignmentGot.proxy.parser;
+                }
 
-                    return Optional.ofNullable(parser);
-                }, // parser
-                this.context.transformer::rule
+                return Optional.ofNullable(parser);
+            }, // parser
+            this.context.transformer::rule
         );
 
         return Visiting.SKIP;
@@ -106,10 +106,10 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void endVisit(final AlternativeEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                (final AlternativeEbnfParserToken a) -> this.proxy.childParsers()
-                        .map(this::alternatives), // parser
-                this.context.transformer::alternatives
+            token,
+            (final AlternativeEbnfParserToken a) -> this.proxy.childParsers()
+                .map(this::alternatives), // parser
+            this.context.transformer::alternatives
         );
     }
 
@@ -146,34 +146,34 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void endVisit(final ConcatenationEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                (c) -> {
-                    Parser<C> parser = null;
+            token,
+            (c) -> {
+                Parser<C> parser = null;
 
-                    for (final EbnfParserCombinatorsProxy<C> child : this.proxy.children) {
-                        final Optional<Parser<C>> maybeChildParser = child.parser();
-                        if (maybeChildParser.isPresent()) {
-                            Parser<C> childParser = maybeChildParser.get();
+                for (final EbnfParserCombinatorsProxy<C> child : this.proxy.children) {
+                    final Optional<Parser<C>> maybeChildParser = child.parser();
+                    if (maybeChildParser.isPresent()) {
+                        Parser<C> childParser = maybeChildParser.get();
 
-                            if (childParser instanceof EbnfParserCombinatorOptionalParser) {
-                                childParser = EbnfParserCombinatorOptionalParser.unwrapIfNecessary(childParser)
-                                        .optional();
-                            }
-
-                            if (null == parser) {
-                                parser = childParser;
-                            } else {
-                                parser = parser.and(childParser);
-                            }
-                        } else {
-                            parser = null;
-                            break;
+                        if (childParser instanceof EbnfParserCombinatorOptionalParser) {
+                            childParser = EbnfParserCombinatorOptionalParser.unwrapIfNecessary(childParser)
+                                .optional();
                         }
-                    }
 
-                    return Optional.ofNullable(parser);
-                }, // parser
-                this.context.transformer::concatenation
+                        if (null == parser) {
+                            parser = childParser;
+                        } else {
+                            parser = parser.and(childParser);
+                        }
+                    } else {
+                        parser = null;
+                        break;
+                    }
+                }
+
+                return Optional.ofNullable(parser);
+            }, // parser
+            this.context.transformer::concatenation
         );
     }
 
@@ -187,9 +187,9 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void endVisit(final ExceptionEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                this::exceptionParser, // parser
-                this.context.transformer::exception
+            token,
+            this::exceptionParser, // parser
+            this.context.transformer::exception
         );
     }
 
@@ -197,7 +197,7 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
         Parser<C> parsers = null;
 
         final List<Parser<C>> childParsers = this.proxy.childParsers()
-                .orElse(null);
+            .orElse(null);
         if (null != childParsers) {
             final int count = childParsers.size();
             switch (count) {
@@ -212,8 +212,8 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
                     }
 
                     parsers = Parsers.andNot(
-                            left,
-                            right
+                        left,
+                        right
                     );
                     break;
                 default:
@@ -234,9 +234,9 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void endVisit(final GroupEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                t -> this.firstChildParser(),
-                this.context.transformer::group
+            token,
+            t -> this.firstChildParser(),
+            this.context.transformer::group
         );
     }
 
@@ -250,9 +250,9 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void endVisit(final OptionalEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                t -> this.firstChildParser(),
-                this.context.transformer::optional
+            token,
+            t -> this.firstChildParser(),
+            this.context.transformer::optional
         );
     }
 
@@ -266,10 +266,10 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void endVisit(final RepeatedEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                (t) -> this.firstChildParser()
-                        .map(Parser::repeating), // parser
-                this.context.transformer::repeated
+            token,
+            (t) -> this.firstChildParser()
+                .map(Parser::repeating), // parser
+            this.context.transformer::repeated
         );
     }
 
@@ -278,9 +278,9 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
     @Override
     protected void visit(final IdentifierEbnfParserToken token) {
         this.tryCreateAndTransformParser(
-                token,
-                this.context::tryIdentifierParser, // parser
-                this.context.transformer::identifier
+            token,
+            this.context::tryIdentifierParser, // parser
+            this.context.transformer::identifier
         );
     }
 
@@ -310,13 +310,13 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
                 Parser<C> parser = maybeParser.get();
                 final boolean isOptional = parser instanceof EbnfParserCombinatorOptionalParser;
                 parser = transformer.apply(
-                        token,
-                        EbnfParserCombinatorOptionalParser.unwrapIfNecessary(parser)
+                    token,
+                    EbnfParserCombinatorOptionalParser.unwrapIfNecessary(parser)
                 );
                 if (token.isOptional() || isOptional) {
                     parser = EbnfParserCombinatorOptionalParser.with(
-                            parser,
-                            token
+                        parser,
+                        token
                     );
                 }
 
@@ -341,24 +341,24 @@ final class EbnfParserCombinatorsTransformEbnfParserTokenVisitor<C extends Parse
         final EbnfParserCombinatorContext<C> context = this.context;
 
         final Optional<String> maybeBeginText = context.terminal(
-                token,
-                true // range-begin
+            token,
+            true // range-begin
         );
         if (maybeBeginText.isPresent()) {
             final Optional<String> maybeEndText = context.terminal(
-                    token,
-                    false // range-end
+                token,
+                false // range-end
             );
             if (maybeEndText.isPresent()) {
                 final String beginText = maybeBeginText.get();
                 final String endText = maybeEndText.get();
 
                 this.proxy.setParser(
-                        context.transformer.range(
-                                token,
-                                beginText,
-                                endText
-                        )
+                    context.transformer.range(
+                        token,
+                        beginText,
+                        endText
+                    )
                 );
             }
         }

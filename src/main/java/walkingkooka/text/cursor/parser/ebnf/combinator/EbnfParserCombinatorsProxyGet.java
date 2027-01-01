@@ -29,8 +29,8 @@ final class EbnfParserCombinatorsProxyGet<C extends ParserContext> {
     static <C extends ParserContext> EbnfParserCombinatorsProxyGet<C> with(final EbnfParserCombinatorsProxy<C> proxy,
                                                                            final boolean created) {
         return new EbnfParserCombinatorsProxyGet<>(
-                proxy,
-                created
+            proxy,
+            created
         );
     }
 
@@ -49,15 +49,15 @@ final class EbnfParserCombinatorsProxyGet<C extends ParserContext> {
 
     Visiting toVisiting() {
         return this.created ?
-                Visiting.CONTINUE :
-                Visiting.SKIP;
+            Visiting.CONTINUE :
+            Visiting.SKIP;
     }
 
     public String toString() {
         return ToStringBuilder.empty()
-                .label("created")
-                .value(this.created)
-                .value(this.proxy)
-                .build();
+            .label("created")
+            .value(this.created)
+            .value(this.proxy)
+            .build();
     }
 }

@@ -33,7 +33,7 @@ final class EbnfParserCombinatorProxyParser<C extends ParserContext> implements 
 
     static <C extends ParserContext> EbnfParserCombinatorProxyParser<C> with(final IdentifierEbnfParserToken identifier) {
         return new EbnfParserCombinatorProxyParser<>(
-                Objects.requireNonNull(identifier, "identifier")
+            Objects.requireNonNull(identifier, "identifier")
         );
     }
 
@@ -52,8 +52,8 @@ final class EbnfParserCombinatorProxyParser<C extends ParserContext> implements 
         // to avoid NPE, default to 1 when parser is missing.
         final Parser<C> parser = this.parser;
         return null != parser ?
-                parser.minCount() :
-                1;
+            parser.minCount() :
+            1;
     }
 
     @Override
@@ -61,8 +61,8 @@ final class EbnfParserCombinatorProxyParser<C extends ParserContext> implements 
         // to avoid NPE, default to 1 when parser is missing.
         final Parser<C> parser = this.parser;
         return null != parser ?
-                parser.maxCount() :
-                1;
+            parser.maxCount() :
+            1;
     }
 
     void setParser(final Parser<C> parser) {
@@ -85,8 +85,8 @@ final class EbnfParserCombinatorProxyParser<C extends ParserContext> implements 
         final Parser<C> parser = this.parser;
 
         return null != parser ?
-                parser.toString() :
-                this.identifier.toString();
+            parser.toString() :
+            this.identifier.toString();
     }
 
     final IdentifierEbnfParserToken identifier;

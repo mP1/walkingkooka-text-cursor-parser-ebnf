@@ -25,8 +25,6 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.cursor.parser.ebnf.combinator.EbnfParserCombinatorException;
 import walkingkooka.text.printer.TreePrintableTesting;
 
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserToken>,
@@ -40,11 +38,11 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
         final String text = "Hello= \"text\"; Bad!";
 
         this.parseStringFails(
+            text,
+            new InvalidCharacterException(
                 text,
-                new InvalidCharacterException(
-                        text,
-                        text.indexOf("!")
-                ).appendToMessage("expected assign")
+                text.indexOf("!")
+            ).appendToMessage("expected assign")
         );
     }
 
@@ -53,88 +51,33 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
         final String text = "Hello=\"text\";";
 
         this.parseStringAndCheck(
-                text,
-                EbnfParserToken.grammar(
+            text,
+            EbnfParserToken.grammar(
+                Lists.of(
+                    EbnfParserToken.rule(
                         Lists.of(
-                                EbnfParserToken.rule(
-                                        Lists.of(
-                                                EbnfParserToken.identifier(
-                                                        EbnfIdentifierName.with("Hello"),
-                                                        "Hello"
-                                                ),
-                                                EbnfParserToken.symbol("=", "="),
-                                                EbnfParserToken.terminal(
-                                                        "\"text\"",
-                                                        "text"
-                                                ),
-                                                EbnfParserToken.symbol(";", ";")
-                                        ),
-                                        text
-                                )
+                            EbnfParserToken.identifier(
+                                EbnfIdentifierName.with("Hello"),
+                                "Hello"
+                            ),
+                            EbnfParserToken.symbol("=", "="),
+                            EbnfParserToken.terminal(
+                                "\"text\"",
+                                "text"
+                            ),
+                            EbnfParserToken.symbol(";", ";")
                         ),
                         text
-                )
+                    )
+                ),
+                text
+            )
         );
     }
 
     @Override
     public GrammarEbnfParserToken parseString(final String text) {
         return EbnfParserToken.parse(text);
-    }
-
-    // removeComments...................................................................................................
-
-    @Test
-    public void testRemoveComments() {
-        this.checkEquals(
-                Optional.of(
-                        EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
-                ),
-                EbnfParserToken.parse("Hello=\"text\";(*comment*)\nGoodbye=\"text2\";")
-                        .removeComments()
-        );
-    }
-
-    @Test
-    public void testRemoveCommentsWithCommentInsideRule() {
-        this.checkEquals(
-                Optional.of(
-                        EbnfParserToken.parse("Hello=\"text\";")
-                ),
-                EbnfParserToken.parse("Hello=(*comment*)\"text\";")
-                        .removeComments()
-        );
-    }
-
-    @Test
-    public void testRemoveCommentsWithSeveralComments() {
-        this.checkEquals(
-                Optional.of(
-                        EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
-                ),
-                EbnfParserToken.parse("Hello=\"text\";(*c1*)(*c2*)\nGoodbye=\"text2\";")
-                        .removeComments()
-        );
-    }
-
-    @Test
-    public void testRemoveCommentsWithoutComments() {
-        final GrammarEbnfParserToken grammar = EbnfParserToken.parse("Hello=\"text\";");
-
-        this.checkEquals(
-                Optional.of(grammar),
-                grammar.removeComments()
-        );
-    }
-
-    @Test
-    public void testRemoveCommentsCommentToken() {
-        final CommentEbnfParserToken comment = EbnfParserToken.comment("(*comment*)", "(*comment*)");
-
-        this.checkEquals(
-                Optional.empty(),
-                comment.removeComments()
-        );
     }
 
     // parseFile........................................................................................................
@@ -144,49 +87,49 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
     @Test
     public void testParseFileWithNullTextFails() {
         assertThrows(
-                NullPointerException.class,
-                () -> EbnfParserToken.parseFile(
-                        null,
-                        FILENAME
-                )
+            NullPointerException.class,
+            () -> EbnfParserToken.parseFile(
+                null,
+                FILENAME
+            )
         );
     }
 
     @Test
     public void testParseFileWithNullFilenameFails() {
         assertThrows(
-                NullPointerException.class,
-                () -> EbnfParserToken.parseFile(
-                        "",
-                        null
-                )
+            NullPointerException.class,
+            () -> EbnfParserToken.parseFile(
+                "",
+                null
+            )
         );
     }
 
     @Test
     public void testParseFileWithEmptyFilenameFails() {
         assertThrows(
-                IllegalArgumentException.class,
-                () -> EbnfParserToken.parseFile(
-                        "",
-                        ""
-                )
+            IllegalArgumentException.class,
+            () -> EbnfParserToken.parseFile(
+                "",
+                ""
+            )
         );
     }
 
     @Test
     public void testParseFileWithBadGrammarFails() {
         final EbnfParserCombinatorException thrown = assertThrows(
-                EbnfParserCombinatorException.class,
-                () -> EbnfParserToken.parseFile(
-                        "Hello=\"123\";!",
-                        FILENAME
-                )
+            EbnfParserCombinatorException.class,
+            () -> EbnfParserToken.parseFile(
+                "Hello=\"123\";!",
+                FILENAME
+            )
         );
 
         this.checkEquals(
-                "Unable to parse grammar in file \"File123\"",
-                thrown.getMessage()
+            "Unable to parse grammar in file \"File123\"",
+            thrown.getMessage()
         );
     }
 
@@ -195,30 +138,30 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
         final String text = "Hello=\"text\";";
 
         this.checkEquals(
-                EbnfParserToken.grammar(
+            EbnfParserToken.grammar(
+                Lists.of(
+                    EbnfParserToken.rule(
                         Lists.of(
-                                EbnfParserToken.rule(
-                                        Lists.of(
-                                                EbnfParserToken.identifier(
-                                                        EbnfIdentifierName.with("Hello"),
-                                                        "Hello"
-                                                ),
-                                                EbnfParserToken.symbol("=", "="),
-                                                EbnfParserToken.terminal(
-                                                        "\"text\"",
-                                                        "text"
-                                                ),
-                                                EbnfParserToken.symbol(";", ";")
-                                        ),
-                                        text
-                                )
+                            EbnfParserToken.identifier(
+                                EbnfIdentifierName.with("Hello"),
+                                "Hello"
+                            ),
+                            EbnfParserToken.symbol("=", "="),
+                            EbnfParserToken.terminal(
+                                "\"text\"",
+                                "text"
+                            ),
+                            EbnfParserToken.symbol(";", ";")
                         ),
                         text
+                    )
                 ),
-                EbnfParserToken.parseFile(
-                        text,
-                        FILENAME
-                )
+                text
+            ),
+            EbnfParserToken.parseFile(
+                text,
+                FILENAME
+            )
         );
     }
 

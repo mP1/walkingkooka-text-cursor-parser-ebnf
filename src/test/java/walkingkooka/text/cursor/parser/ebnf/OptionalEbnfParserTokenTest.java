@@ -85,10 +85,10 @@ public class OptionalEbnfParserTokenTest extends GroupOptionalRepeatParentEbnfPa
         }.accept(optional);
         this.checkEquals("13513742642", b.toString());
         this.checkEquals(Lists.<Object>of(optional, optional, optional,
-                        identifier1, identifier1, identifier1, identifier1, identifier1,
-                        optional, optional, optional),
-                visited,
-                "visited");
+                identifier1, identifier1, identifier1, identifier1, identifier1,
+                optional, optional, optional),
+            visited,
+            "visited");
     }
 
     @Override

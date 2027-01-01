@@ -86,11 +86,11 @@ public final class ConcatenationEbnfParserTokenTest extends AlternativeConcatena
         }.accept(concat);
         this.checkEquals("1351374213742642", b.toString());
         this.checkEquals(Lists.<Object>of(concat, concat, concat,
-                        identifier1, identifier1, identifier1, identifier1, identifier1,
-                        identifier2, identifier2, identifier2, identifier2, identifier2,
-                        concat, concat, concat),
-                visited,
-                "visited");
+                identifier1, identifier1, identifier1, identifier1, identifier1,
+                identifier2, identifier2, identifier2, identifier2, identifier2,
+                concat, concat, concat),
+            visited,
+            "visited");
     }
 
     @Override

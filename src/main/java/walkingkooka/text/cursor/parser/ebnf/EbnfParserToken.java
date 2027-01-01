@@ -41,11 +41,11 @@ public abstract class EbnfParserToken implements ParserToken {
      */
     public static GrammarEbnfParserToken parse(final String text) {
         return EbnfParserToken.grammarParser()
-                .orFailIfCursorNotEmpty(ParserReporters.basic())
-                .parseText(
-                        text,
-                        EbnfParserContexts.basic()
-                ).cast(GrammarEbnfParserToken.class);
+            .orFailIfCursorNotEmpty(ParserReporters.basic())
+            .parseText(
+                text,
+                EbnfParserContexts.basic()
+            ).cast(GrammarEbnfParserToken.class);
     }
 
     public static GrammarEbnfParserToken parseFile(final String text,
@@ -57,8 +57,8 @@ public abstract class EbnfParserToken implements ParserToken {
             return parse(text);
         } catch (final RuntimeException cause) {
             throw new EbnfParserCombinatorException(
-                    "Unable to parse grammar in file " + CharSequences.quoteAndEscape(filename),
-                    cause
+                "Unable to parse grammar in file " + CharSequences.quoteAndEscape(filename),
+                cause
             );
         }
     }
@@ -350,12 +350,12 @@ public abstract class EbnfParserToken implements ParserToken {
     @Override
     public final boolean equals(final Object other) {
         return this == other ||
-                null != other && this.getClass() == other.getClass() && this.equals0((EbnfParserToken) other);
+            null != other && this.getClass() == other.getClass() && this.equals0((EbnfParserToken) other);
     }
 
     private boolean equals0(final EbnfParserToken other) {
         return this.text.equals(other.text) &&
-                this.value().equals(other.value());
+            this.value().equals(other.value());
     }
 
     @Override

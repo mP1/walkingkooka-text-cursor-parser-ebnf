@@ -32,68 +32,68 @@ public abstract class EbnfParserTestCase4<T extends EbnfParserToken> extends Ebn
     public final void testParseWhitespaceIdentifier() {
         final String text = this.beginChar() + WHITESPACE1 + IDENTIFIER1 + this.endChar();
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        this.beginCharToken(), whitespace1(), this.identifier1(), this.endCharToken()
-                ),
-                text
+                this.beginCharToken(), whitespace1(), this.identifier1(), this.endCharToken()
+            ),
+            text
         );
     }
 
     @Test
     public final void testParseWhitespaceIdentifierWhitespace() {
         final String text = this.beginChar() + WHITESPACE1 + IDENTIFIER1 + WHITESPACE2 + this.endChar();
-        
+
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        this.beginCharToken(), whitespace1(), this.identifier1(), this.whitespace2(), this.endCharToken()
-                ),
-                text
+                this.beginCharToken(), whitespace1(), this.identifier1(), this.whitespace2(), this.endCharToken()
+            ),
+            text
         );
     }
 
     @Test
     public final void testParseCommentIdentifier() {
         final String text = this.beginChar() + COMMENT1 + IDENTIFIER1 + this.endChar();
-        
+
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text,
-                        this.beginCharToken(), comment1(), this.identifier1(), this.endCharToken()
-                ),
-                text
+                this.beginCharToken(), comment1(), this.identifier1(), this.endCharToken()
+            ),
+            text
         );
     }
 
     @Test
     public final void testParseCommentIdentifierComment() {
         final String text = this.beginChar() + COMMENT1 + IDENTIFIER1 + COMMENT2 + this.endChar();
-        
+
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        this.beginCharToken(), comment1(), this.identifier1(), this.comment2(), this.endCharToken()
-                ),
-                text
+                this.beginCharToken(), comment1(), this.identifier1(), this.comment2(), this.endCharToken()
+            ),
+            text
         );
     }
 
     @Test
     public final void testParseWhitespaceIdentifierComment() {
         final String text = this.beginChar() + WHITESPACE1 + IDENTIFIER1 + COMMENT2 + this.endChar();
-        
+
         this.parseAndCheck(
+            text,
+            this.token(
                 text,
-                this.token(
-                        text, 
-                        this.beginCharToken(), whitespace1(), this.identifier1(), this.comment2(), this.endCharToken()
-                ),
-                text
+                this.beginCharToken(), whitespace1(), this.identifier1(), this.comment2(), this.endCharToken()
+            ),
+            text
         );
     }
 
@@ -121,16 +121,16 @@ public abstract class EbnfParserTestCase4<T extends EbnfParserToken> extends Ebn
     @Override
     final T token(final String text) {
         return this.token(
-                text,
-                identifier1()
+            text,
+            identifier1()
         );
     }
 
     final T token(final String text,
                   final ParserToken... tokens) {
         return this.token(
-                text,
-                Lists.of(tokens)
+            text,
+            Lists.of(tokens)
         );
     }
 

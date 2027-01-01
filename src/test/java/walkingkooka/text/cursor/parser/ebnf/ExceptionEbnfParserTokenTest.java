@@ -92,11 +92,11 @@ public class ExceptionEbnfParserTokenTest extends ParentEbnfParserTokenTestCase2
         }.accept(exception);
         this.checkEquals("1351374213742642", b.toString());
         this.checkEquals(Lists.of(exception, exception, exception,
-                        identifier1, identifier1, identifier1, identifier1, identifier1,
-                        identifier2, identifier2, identifier2, identifier2, identifier2,
-                        exception, exception, exception),
-                visited,
-                "visited");
+                identifier1, identifier1, identifier1, identifier1, identifier1,
+                identifier2, identifier2, identifier2, identifier2, identifier2,
+                exception, exception, exception),
+            visited,
+            "visited");
     }
 
     @Override

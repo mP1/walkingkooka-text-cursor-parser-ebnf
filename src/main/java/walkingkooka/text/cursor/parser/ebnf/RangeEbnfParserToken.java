@@ -37,15 +37,15 @@ final public class RangeEbnfParserToken extends ParentEbnfParserToken {
                                  final String text) {
         super(tokens, text);
         ParserToken.filterWithoutNoiseAndCheckCount(
-                tokens,
-                2
+            tokens,
+            2
         );
 
         final RangeEbnfParserTokenConsumer checker = RangeEbnfParserTokenConsumer.with();
         tokens.stream()
-                .filter(t -> t instanceof EbnfParserToken)
-                .map(RangeEbnfParserToken::toEbnfParserToken)
-                .forEach(checker);
+            .filter(t -> t instanceof EbnfParserToken)
+            .map(RangeEbnfParserToken::toEbnfParserToken)
+            .forEach(checker);
 
         final EbnfParserToken begin = checker.begin;
         if (null == begin) {
@@ -81,9 +81,9 @@ final public class RangeEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public RangeEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                RangeEbnfParserToken::new
+            this,
+            children,
+            RangeEbnfParserToken::new
         );
     }
 

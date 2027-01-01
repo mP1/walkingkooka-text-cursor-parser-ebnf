@@ -79,8 +79,8 @@ final public class EbnfIdentifierNameTest implements NameTesting2<EbnfIdentifier
     @Override
     public String possibleValidChars(final int position) {
         return 0 == position ?
-                ASCII_LETTERS :
-                ASCII_LETTERS_DIGITS;
+            ASCII_LETTERS :
+            ASCII_LETTERS_DIGITS;
     }
 
     @Override

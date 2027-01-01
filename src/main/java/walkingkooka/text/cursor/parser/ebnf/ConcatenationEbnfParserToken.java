@@ -33,8 +33,8 @@ public final class ConcatenationEbnfParserToken extends ParentEbnfParserToken {
     private ConcatenationEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
         ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
-                tokens,
-                2
+            tokens,
+            2
         );
     }
 
@@ -43,9 +43,9 @@ public final class ConcatenationEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public ConcatenationEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                ConcatenationEbnfParserToken::new
+            this,
+            children,
+            ConcatenationEbnfParserToken::new
         );
     }
 

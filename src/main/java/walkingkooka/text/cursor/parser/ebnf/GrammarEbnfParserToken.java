@@ -44,15 +44,15 @@ public final class GrammarEbnfParserToken extends ParentEbnfParserToken {
         checkText(text);
 
         return new GrammarEbnfParserToken(Lists.immutable(tokens),
-                text);
+            text);
     }
 
     private GrammarEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
 
         final Optional<ParserToken> firstRule = tokens.stream()
-                .filter(t -> t instanceof RuleEbnfParserToken)
-                .findFirst();
+            .filter(t -> t instanceof RuleEbnfParserToken)
+            .findFirst();
         if (!firstRule.isPresent()) {
             throw new IllegalArgumentException("Grammar requires at least 1 rule=" + tokens);
         }
@@ -76,9 +76,9 @@ public final class GrammarEbnfParserToken extends ParentEbnfParserToken {
         final Set<RuleEbnfParserToken> duplicates = Sets.ordered();
 
         identifiers.values()
-                .stream()
-                .filter(e -> e.size() > 1)
-                .forEach(duplicates::addAll);
+            .stream()
+            .filter(e -> e.size() > 1)
+            .forEach(duplicates::addAll);
         if (!duplicates.isEmpty()) {
             throw new GrammarEbnfParserTokenDuplicateIdentifiersException(duplicates.size() + " rules with the same identifier=" + duplicates, duplicates);
         }
@@ -96,9 +96,9 @@ public final class GrammarEbnfParserToken extends ParentEbnfParserToken {
     public <C extends ParserContext> Function<EbnfIdentifierName, Optional<Parser<C>>> combinator(final Function<EbnfIdentifierName, Optional<Parser<C>>> identifierToParser,
                                                                                                   final EbnfParserCombinatorGrammarTransformer<C> transformer) {
         return EbnfParserCombinators.transform(
-                this,
-                identifierToParser,
-                transformer
+            this,
+            identifierToParser,
+            transformer
         );
     }
 
@@ -109,10 +109,10 @@ public final class GrammarEbnfParserToken extends ParentEbnfParserToken {
                                                                                                final EbnfParserCombinatorGrammarTransformer<C> transformer,
                                                                                                final String filename) {
         return EbnfParserCombinators.transformForFile(
-                this,
-                identifierToParser,
-                transformer,
-                filename
+            this,
+            identifierToParser,
+            transformer,
+            filename
         );
     }
 
@@ -121,9 +121,9 @@ public final class GrammarEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public GrammarEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                GrammarEbnfParserToken::new
+            this,
+            children,
+            GrammarEbnfParserToken::new
         );
     }
 

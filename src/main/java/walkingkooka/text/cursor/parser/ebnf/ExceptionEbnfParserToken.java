@@ -34,8 +34,8 @@ public final class ExceptionEbnfParserToken extends ParentEbnfParserToken {
         super(tokens, text);
 
         final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
-                tokens,
-                2
+            tokens,
+            2
         );
         this.token = without.get(0).cast(EbnfParserToken.class);
         this.exception = without.get(1).cast(EbnfParserToken.class);
@@ -64,9 +64,9 @@ public final class ExceptionEbnfParserToken extends ParentEbnfParserToken {
     @Override
     public ExceptionEbnfParserToken setChildren(final List<ParserToken> children) {
         return ParserToken.parentSetChildren(
-                this,
-                children,
-                ExceptionEbnfParserToken::new
+            this,
+            children,
+            ExceptionEbnfParserToken::new
         );
     }
 
