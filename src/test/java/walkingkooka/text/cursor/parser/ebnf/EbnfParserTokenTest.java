@@ -86,34 +86,25 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
 
     @Test
     public void testRemoveComments() {
-        this.checkEquals(
-                Optional.of(
-                        EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
-                ),
-                EbnfParserToken.parse("Hello=\"text\";(*comment*)\nGoodbye=\"text2\";")
-                        .removeComments()
+        this.removeCommentsAndCheck(
+            EbnfParserToken.parse("Hello=\"text\";(*comment*)\nGoodbye=\"text2\";"),
+            EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
         );
     }
 
     @Test
     public void testRemoveCommentsWithCommentInsideRule() {
-        this.checkEquals(
-                Optional.of(
-                        EbnfParserToken.parse("Hello=\"text\";")
-                ),
-                EbnfParserToken.parse("Hello=(*comment*)\"text\";")
-                        .removeComments()
+        this.removeCommentsAndCheck(
+            EbnfParserToken.parse("Hello=(*comment*)\"text\";"),
+            EbnfParserToken.parse("Hello=\"text\";")
         );
     }
 
     @Test
     public void testRemoveCommentsWithSeveralComments() {
-        this.checkEquals(
-                Optional.of(
-                        EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
-                ),
-                EbnfParserToken.parse("Hello=\"text\";(*c1*)(*c2*)\nGoodbye=\"text2\";")
-                        .removeComments()
+        this.removeCommentsAndCheck(
+            EbnfParserToken.parse("Hello=\"text\";(*c1*)(*c2*)\nGoodbye=\"text2\";"),
+            EbnfParserToken.parse("Hello=\"text\";\nGoodbye=\"text2\";")
         );
     }
 
@@ -121,19 +112,40 @@ public final class EbnfParserTokenTest implements ParseStringTesting<EbnfParserT
     public void testRemoveCommentsWithoutComments() {
         final GrammarEbnfParserToken grammar = EbnfParserToken.parse("Hello=\"text\";");
 
-        this.checkEquals(
-                Optional.of(grammar),
-                grammar.removeComments()
+        this.removeCommentsAndCheck(
+            grammar,
+            grammar
         );
     }
 
     @Test
     public void testRemoveCommentsCommentToken() {
-        final CommentEbnfParserToken comment = EbnfParserToken.comment("(*comment*)", "(*comment*)");
+        this.removeCommentsAndCheck(
+            EbnfParserToken.comment("(*comment*)", "(*comment*)")
+        );
+    }
 
+    private void removeCommentsAndCheck(final EbnfParserToken token) {
+        this.removeCommentsAndCheck(
+            token,
+            Optional.empty()
+        );
+    }
+
+    private void removeCommentsAndCheck(final EbnfParserToken token,
+                                        final EbnfParserToken expected) {
+        this.removeCommentsAndCheck(
+            token,
+            Optional.of(expected)
+        );
+    }
+
+    private void removeCommentsAndCheck(final EbnfParserToken token,
+                                        final Optional<EbnfParserToken> expected) {
         this.checkEquals(
-                Optional.empty(),
-                comment.removeComments()
+            expected,
+            token.removeComments(),
+            token::toString
         );
     }
 
